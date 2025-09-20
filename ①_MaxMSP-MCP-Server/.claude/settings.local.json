@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm:*)",
+      "Bash(uv venv:*)",
+      "Bash(uv pip install:*)",
+      "Bash(source:*)",
+      "Bash(grep:*)",
+      "Bash(python:*)",
+      "Bash(timeout:*)",
+      "Bash(git restore:*)"
+    ],
+    "deny": []
+  }
+}

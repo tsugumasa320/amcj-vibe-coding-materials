@@ -220,6 +220,9 @@ function drawLaneRings() {
     var planet = layout.planet;
     if (!planet) return;
     var stepAngle = (Math.PI * 2) / NUM_STEPS;
+    var labelBaseX = planet.x + planet.radius + 60;
+    var labelSpacing = 42;
+    var labelStartY = planet.y - ((lanes.length - 1) * labelSpacing) / 2;
 
     laneControls = [];
     for (var laneIndex = 0; laneIndex < lanes.length; laneIndex++) {
@@ -261,19 +264,19 @@ function drawLaneRings() {
         }
 
         // Lane labels
-        var labelX = planet.x - radius - 70;
-        var labelY = planet.y - radius + 20 * laneIndex;
+        var labelX = labelBaseX;
+        var labelY = labelStartY + laneIndex * labelSpacing;
         drawLabel(lane.name, labelX, labelY, 11, [lane.color[0], lane.color[1], lane.color[2], lane.enabled ? 0.8 : 0.35]);
 
-        var minusRect = { x: labelX - 38, y: labelY - 10, width: 18, height: 18 };
-        var plusRect = { x: labelX - 14, y: labelY - 10, width: 18, height: 18 };
+        var minusRect = { x: labelX + 86, y: labelY - 12, width: 18, height: 18 };
+        var plusRect = { x: labelX + 112, y: labelY - 12, width: 18, height: 18 };
         laneControls[laneIndex] = { minus: minusRect, plus: plusRect };
 
         drawMiniButton('-', minusRect, lane.color, lane.enabled);
         drawMiniButton('+', plusRect, lane.color, lane.enabled);
 
         var pitchLabel = (lane.noteOffset >= 0 ? '+' : '') + lane.noteOffset;
-        drawLabel('Pitch ' + pitchLabel, minusRect.x - 2, minusRect.y + 30, 10, [0.75, 0.82, 0.95, 0.75]);
+        drawLabel('Pitch ' + pitchLabel, labelX, labelY + 16, 10, [0.75, 0.82, 0.95, 0.75]);
     }
 
     // Playhead indicator

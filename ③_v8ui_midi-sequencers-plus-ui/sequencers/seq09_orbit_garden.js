@@ -1,15 +1,15 @@
 /*
- * seq09_orbit_garden.js  // Orbit Garden Lite
- * 惑星リングにノートを植え、彩色された衛星ドットをドラッグして位相シフトを付けるシンプルな円形シーケンサー。
- * - Planet Core: 16 ステップのリング。クリックで ON/OFF、Shift+ドラッグで velocity を調整。
- * - Phase Satellites: 3 つのドットをリング周囲でドラッグして位相をずらす。Shift+クリックで衛星の有効/無効を切替。
- * - bang で Planet が進行し、衛星は設定した位相分だけ先行/遅延したタイミングで同じノートを鳴らす。
+ * seq09_orbit_garden.js  // Orbit Garden (Phase Trio)
+ * 惑星リング上に 3 レーンのシーケンサーを配置し、それぞれの位相（発音タイミング）をドットでずらして再生する円形フェーズシーケンサー。
+ * - 各レーンは 16 ステップのパターンと velocity を持ち、リング上の帯（Lane A/B/C）で編集。
+ * - 彩色されたドットをドラッグして位相オフセット（0〜16 ステップ換算）を変更。Shift+クリックでレーンの有効/無効を切替。
+ * - bang ごとにグローバルステップが進み、各レーンは offset 分だけ先行/遅延した位置でノートを発音する。
  */
 autowatch = 1;
 
-post("[seq09_orbit] Orbit Garden Lite. Bang advances base ring; phase dots shift timing.\n");
-post("Controls: Click ring toggle, Shift-drag sets velocity. Drag coloured dots to change phase, Shift+Click dot toggles enable. CLEAR resets, RANDOM scrambles phases.\n");
-post("[seq09_orbit] リング上でノートON/OFF、Shiftドラッグでベロシティ。彩色ドットをドラッグで位相調整、Shift+クリックで衛星ON/OFF。CLEARは初期化、RANDOMは位相を散らす。\n");
+post("[seq09_orbit] Orbit Garden Phase Trio ready. Three lanes with draggable phase offsets.\n");
+post("Controls: Click lane rings to toggle, Shift-drag adjusts velocity, Option clears cell. Drag coloured dots to set phase, Shift+Click dot toggles lane. CLEAR resets, RANDOM scatters phases/patterns.\n");
+post("[seq09_orbit] 3 レーンのフェーズリング。クリックでON/OFF、Shiftドラッグでベロシティ、Optionで消去。彩色ドットで位相をドラッグ、Shift+クリックでレーンON/OFF。CLEARで初期化、RANDOMで位相とパターンをランダム化。\n");
 
 // ---------------------------------------------------------------------
 // Helpers
@@ -88,56 +88,69 @@ function midiToName(note) {
 }
 
 // ---------------------------------------------------------------------
-// Config
+// Config / Defaults
 var NUM_STEPS = 16;
 var PLANET_ROOT = 60; // C4
-var STEP_SCALE = [0, 2, 4, 5, 7, 9, 11, 12]; // 8 要素のスケールを 2 周使用
-var SATELLITE_COLORS = [
-    [0.42, 0.72, 1, 1],
-    [0.95, 0.62, 0.4, 1],
-    [0.6, 0.9, 0.6, 1]
+var STEP_SCALE = [0, 2, 4, 5, 7, 9, 11, 12];
+var LANE_RING_SPACING = 24;
+var LANE_RING_THICKNESS = 14;
+var LANE_HANDLE_SPACING = 18;
+
+var LANE_DEFAULTS = [
+    { name: 'LANE A', color: [0.42, 0.72, 1, 1], offset: 0.0, enabled: 1, noteOffset: 0 },
+    { name: 'LANE B', color: [0.95, 0.62, 0.4, 1], offset: 0.33, enabled: 1, noteOffset: 5 },
+    { name: 'LANE C', color: [0.6, 0.9, 0.6, 1], offset: 0.66, enabled: 1, noteOffset: 12 }
 ];
+
+// ---------------------------------------------------------------------
+// Data
+var lanes = [];
+var currentStep = 0;
+var hoveredCell = null;
+var hoveredHandle = -1;
+var pointerState = null;
+
+function defaultStepActive(laneIndex, stepIndex) {
+    if (laneIndex === 0) return stepIndex % 4 === 0;
+    if (laneIndex === 1) return (stepIndex + 2) % 8 === 0;
+    return Math.random() > 0.7; // lane C sparse by default
+}
+
+function initLanes() {
+    lanes = [];
+    for (var i = 0; i < LANE_DEFAULTS.length; i++) {
+        var spec = LANE_DEFAULTS[i];
+        var lane = {
+            id: i,
+            name: spec.name,
+            color: [spec.color[0], spec.color[1], spec.color[2], spec.color[3]],
+            offset: wrap01(spec.offset || 0),
+            enabled: spec.enabled ? 1 : 0,
+            noteOffset: typeof spec.noteOffset === 'number' ? spec.noteOffset : 0,
+            steps: []
+        };
+        for (var step = 0; step < NUM_STEPS; step++) {
+            lane.steps.push({
+                active: defaultStepActive(i, step) ? 1 : 0,
+                velocity: 100
+            });
+        }
+        lanes.push(lane);
+    }
+}
+initLanes();
+
+// ---------------------------------------------------------------------
+// Layout cache
+var layout = {
+    planet: null,
+    buttons: []
+};
 
 var BUTTON_DEFS = [
     { id: 'clear', label: 'CLEAR' },
     { id: 'random', label: 'RANDOM' }
 ];
-
-// ---------------------------------------------------------------------
-// Data
-var planetSteps = [];
-function initPlanet() {
-    planetSteps = [];
-    for (var i = 0; i < NUM_STEPS; i++) {
-        planetSteps.push({ active: i % 4 === 0, velocity: 100 });
-    }
-}
-initPlanet();
-
-var satellites = [];
-function defaultSatellites() {
-    return [
-        { id: 0, name: 'PHASE A', offset: 0.25, enabled: 1, velocityScale: 1.0 },
-        { id: 1, name: 'PHASE B', offset: 0.5, enabled: 1, velocityScale: 0.85 },
-        { id: 2, name: 'PHASE C', offset: 0.75, enabled: 0, velocityScale: 0.7 }
-    ];
-}
-
-function initSatellites() {
-    satellites = defaultSatellites();
-}
-initSatellites();
-
-var currentStep = 0;
-var hoveredStep = -1;
-var hoveredSatellite = -1;
-var pointerState = null;
-
-// Layout cache
-var layout = {
-    planet: null,
-    buttonRects: []
-};
 
 var ui = new UIBase(this);
 ui.init({ autofill: 0, relativeCoords: 0 });
@@ -157,22 +170,32 @@ function computeLayout() {
     var size = mgraphics.size;
     var width = size[0];
     var height = size[1];
-    var planetRadius = Math.min(width, height) * 0.28;
+    var baseRadius = Math.min(width, height) * 0.32;
     layout.planet = {
-        x: width * 0.4,
+        x: width * 0.42,
         y: height * 0.5,
-        radius: Math.max(140, planetRadius)
+        radius: Math.max(150, baseRadius)
     };
 
-    layout.buttonRects = [];
-    var buttonY = layout.planet.y + layout.planet.radius + 60;
+    layout.buttons = [];
+    var buttonY = layout.planet.y + layout.planet.radius + 70;
     for (var i = 0; i < BUTTON_DEFS.length; i++) {
-        layout.buttonRects.push({
+        layout.buttons.push({
             id: BUTTON_DEFS[i].id,
             label: BUTTON_DEFS[i].label,
-            rect: { x: layout.planet.x - 150 + i * 90, y: buttonY, width: 80, height: 30 }
+            rect: { x: layout.planet.x - 160 + i * 90, y: buttonY, width: 80, height: 30 }
         });
     }
+}
+
+function laneRadius(index) {
+    if (!layout.planet) return 0;
+    return layout.planet.radius - index * LANE_RING_SPACING;
+}
+
+function handleRadius(index) {
+    if (!layout.planet) return 0;
+    return layout.planet.radius + 40 + index * LANE_HANDLE_SPACING;
 }
 
 function paint() {
@@ -182,101 +205,110 @@ function paint() {
     mgraphics.rectangle(0, 0, size[0], size[1]);
     mgraphics.fill();
 
-    drawLabel("ORBIT GARDEN LITE", 40, 70, 24, [0.85, 0.92, 1, 1]);
-    drawLabel("Drag coloured dots to shift phase. Shift+Click toggles dot.", 40, 100, 12, [0.65, 0.74, 0.9, 0.85]);
+    drawLabel("ORBIT GARDEN – PHASE TRIO", 40, 70, 22, [0.85, 0.92, 1, 1]);
+    drawLabel("Three concentric lanes; drag dots to shift phase.", 40, 98, 12, [0.65, 0.74, 0.9, 0.85]);
 
-    drawPlanet();
-    drawSatelliteHandles();
+    drawLaneRings();
+    drawPhaseHandles();
     drawLegend();
     drawButtons();
 }
 
-function drawPlanet() {
+function drawLaneRings() {
     var planet = layout.planet;
     if (!planet) return;
+    var stepAngle = (Math.PI * 2) / NUM_STEPS;
 
-    mgraphics.set_source_rgba(0.1, 0.13, 0.2, 1);
-    mgraphics.arc(planet.x, planet.y, planet.radius + 8, 0, Math.PI * 2);
-    mgraphics.fill();
+    for (var laneIndex = 0; laneIndex < lanes.length; laneIndex++) {
+        var lane = lanes[laneIndex];
+        var radius = laneRadius(laneIndex);
+        if (radius <= 0) continue;
 
-    mgraphics.set_line_width(2);
-    mgraphics.set_source_rgba(0.35, 0.45, 0.65, 1);
-    mgraphics.arc(planet.x, planet.y, planet.radius, 0, Math.PI * 2);
-    mgraphics.stroke();
-
-    for (var i = 0; i < NUM_STEPS; i++) {
-        var angle = (i / NUM_STEPS) * Math.PI * 2 - Math.PI / 2;
-        var x = planet.x + Math.cos(angle) * planet.radius;
-        var y = planet.y + Math.sin(angle) * planet.radius;
-        var step = planetSteps[i];
-        var active = step.active;
-        var velNorm = clamp(step.velocity / 127, 0, 1);
-        var baseColor = active ? [0.45 + velNorm * 0.4, 0.75, 1, 1] : [0.25, 0.3, 0.4, 0.7];
-        if (!active) velNorm = 0.5;
-
-        mgraphics.set_source_rgba(baseColor[0], baseColor[1], baseColor[2], baseColor[3]);
-        mgraphics.arc(x, y, active ? 10 : 6, 0, Math.PI * 2);
-        mgraphics.fill();
-
-        if (hoveredStep === i) {
-            mgraphics.set_source_rgba(0.95, 0.6, 0.3, 0.6);
-            mgraphics.arc(x, y, 14, 0, Math.PI * 2);
-            mgraphics.stroke();
-        }
-    }
-
-    var currentAngle = angleFromOffset(currentStep / NUM_STEPS);
-    mgraphics.set_source_rgba(0.95, 0.45, 0.35, 0.6);
-    mgraphics.set_line_width(3);
-    mgraphics.arc(planet.x, planet.y, planet.radius + 16, currentAngle - 0.05, currentAngle + 0.05);
-    mgraphics.stroke();
-    mgraphics.set_line_width(1);
-}
-
-function drawSatelliteHandles() {
-    var planet = layout.planet;
-    if (!planet) return;
-    var radius = planet.radius + 38;
-
-    for (var i = 0; i < satellites.length; i++) {
-        var sat = satellites[i];
-        var color = SATELLITE_COLORS[i % SATELLITE_COLORS.length];
-        var angle = angleFromOffset(sat.offset);
-        var sx = planet.x + Math.cos(angle) * radius;
-        var sy = planet.y + Math.sin(angle) * radius;
-
-        mgraphics.set_source_rgba(color[0], color[1], color[2], sat.enabled ? 0.25 : 0.08);
-        mgraphics.set_line_width(2);
-        mgraphics.arc(planet.x, planet.y, radius, angle - 0.1, angle + 0.1);
+        // Base ring
+        mgraphics.set_line_width(LANE_RING_THICKNESS);
+        mgraphics.set_source_rgba(0.18, 0.2, 0.26, 0.6);
+        mgraphics.arc(planet.x, planet.y, radius, 0, Math.PI * 2);
         mgraphics.stroke();
 
-        mgraphics.set_source_rgba(color[0], color[1], color[2], sat.enabled ? 1 : 0.3);
-        mgraphics.arc(sx, sy, sat.enabled ? 11 : 8, 0, Math.PI * 2);
+        // Active steps
+        for (var step = 0; step < NUM_STEPS; step++) {
+            var cell = lane.steps[step];
+            if (!cell.active) continue;
+            var angle = (step / NUM_STEPS) * Math.PI * 2 - Math.PI / 2;
+            var start = angle - stepAngle * 0.42;
+            var end = angle + stepAngle * 0.42;
+            var alpha = lane.enabled ? (0.55 + (cell.velocity / 127) * 0.4) : 0.15;
+            mgraphics.set_line_width(LANE_RING_THICKNESS);
+            mgraphics.set_source_rgba(lane.color[0], lane.color[1], lane.color[2], alpha);
+            mgraphics.arc(planet.x, planet.y, radius, start, end);
+            mgraphics.stroke();
+        }
+
+        // Hover highlight
+        if (hoveredCell && hoveredCell.lane === laneIndex) {
+            var hAngle = (hoveredCell.step / NUM_STEPS) * Math.PI * 2 - Math.PI / 2;
+            var hStart = hAngle - stepAngle * 0.48;
+            var hEnd = hAngle + stepAngle * 0.48;
+            mgraphics.set_line_width(LANE_RING_THICKNESS + 4);
+            mgraphics.set_source_rgba(1, 1, 1, 0.18);
+            mgraphics.arc(planet.x, planet.y, radius, hStart, hEnd);
+            mgraphics.stroke();
+        }
+
+        // Lane labels
+        drawLabel(lane.name, planet.x - radius - 70, planet.y - radius + 20 * laneIndex, 11, [lane.color[0], lane.color[1], lane.color[2], lane.enabled ? 0.8 : 0.35]);
+    }
+
+    // Playhead indicator
+    var playAngle = angleFromOffset(currentStep / NUM_STEPS);
+    mgraphics.set_line_width(3);
+    mgraphics.set_source_rgba(0.95, 0.45, 0.35, 0.6);
+    mgraphics.arc(planet.x, planet.y, planet.radius + 18, playAngle - 0.05, playAngle + 0.05);
+    mgraphics.stroke();
+}
+
+function drawPhaseHandles() {
+    var planet = layout.planet;
+    if (!planet) return;
+
+    for (var i = 0; i < lanes.length; i++) {
+        var lane = lanes[i];
+        var radius = handleRadius(i);
+        var angle = angleFromOffset(lane.offset);
+        var sx = planet.x + Math.cos(angle) * radius;
+        var sy = planet.y + Math.sin(angle) * radius;
+        var baseAlpha = lane.enabled ? 0.24 : 0.08;
+
+        mgraphics.set_line_width(2.2);
+        mgraphics.set_source_rgba(lane.color[0], lane.color[1], lane.color[2], baseAlpha);
+        mgraphics.arc(planet.x, planet.y, radius, angle - 0.25, angle + 0.25);
+        mgraphics.stroke();
+
+        mgraphics.set_source_rgba(lane.color[0], lane.color[1], lane.color[2], lane.enabled ? 1 : 0.35);
+        mgraphics.arc(sx, sy, lane.enabled ? 11 : 8, 0, Math.PI * 2);
         mgraphics.fill();
 
-        if (hoveredSatellite === i) {
+        if (hoveredHandle === i) {
             mgraphics.set_source_rgba(1, 1, 1, 0.4);
+            mgraphics.set_line_width(2);
             mgraphics.arc(sx, sy, 14, 0, Math.PI * 2);
             mgraphics.stroke();
         }
 
-        drawLabel(sat.name, sx - 24, sy + 24, 10, [color[0], color[1], color[2], sat.enabled ? 0.9 : 0.4]);
-        drawLabel((sat.offset * NUM_STEPS).toFixed(1) + " st", sx - 20, sy + 36, 9, [0.75, 0.82, 0.95, 0.7]);
+        drawLabel((lane.offset * NUM_STEPS).toFixed(1) + " st", sx - 20, sy + 26, 10, [0.75, 0.82, 0.95, 0.75]);
     }
 }
 
 function drawLegend() {
     var planet = layout.planet;
     if (!planet) return;
-    var note = PLANET_ROOT;
-    var stepName = midiToName(note);
-    drawLabel("Root: " + stepName, planet.x + planet.radius + 60, planet.y - planet.radius - 40, 11, [0.75, 0.82, 0.95, 0.75]);
-    drawLabel("Shift dots for phase offsets", planet.x + planet.radius + 60, planet.y - planet.radius - 20, 10, [0.6, 0.7, 0.85, 0.75]);
+    drawLabel("Root: " + midiToName(PLANET_ROOT) + "  |  Phase offsets per lane", planet.x + planet.radius + 70, planet.y - planet.radius - 40, 11, [0.75, 0.82, 0.95, 0.75]);
+    drawLabel("Click rings: toggle | Shift+Drag: velocity | Option: clear", planet.x + planet.radius + 70, planet.y - planet.radius - 20, 10, [0.6, 0.7, 0.85, 0.7]);
 }
 
 function drawButtons() {
-    for (var i = 0; i < layout.buttonRects.length; i++) {
-        var btn = layout.buttonRects[i];
+    for (var i = 0; i < layout.buttons.length; i++) {
+        var btn = layout.buttons[i];
         var rect = btn.rect;
         mgraphics.set_source_rgba(0.2, 0.24, 0.3, 1);
         mgraphics.rectangle(rect.x, rect.y, rect.width, rect.height);
@@ -289,62 +321,70 @@ function drawButtons() {
 }
 
 // ---------------------------------------------------------------------
-// Pointer helpers
-function hitSatelliteHandle(x, y) {
-    var planet = layout.planet;
-    if (!planet) return -1;
-    var radius = planet.radius + 38;
-    for (var i = 0; i < satellites.length; i++) {
-        var angle = angleFromOffset(satellites[i].offset);
-        var sx = planet.x + Math.cos(angle) * radius;
-        var sy = planet.y + Math.sin(angle) * radius;
-        var dist = Math.sqrt(Math.pow(x - sx, 2) + Math.pow(y - sy, 2));
-        if (dist <= 16) return i;
-    }
-    return -1;
-}
-
-function hitPlanetStep(x, y) {
-    var planet = layout.planet;
-    if (!planet) return -1;
-    var dx = x - planet.x;
-    var dy = y - planet.y;
-    var dist = Math.sqrt(dx * dx + dy * dy);
-    if (dist < planet.radius - 14 || dist > planet.radius + 14) return -1;
-    var angle = Math.atan2(dy, dx) + Math.PI / 2;
-    angle = (angle + Math.PI * 2) % (Math.PI * 2);
-    var index = Math.floor(angle / (Math.PI * 2 / NUM_STEPS));
-    return clamp(index, 0, NUM_STEPS - 1);
-}
-
+// Hit testing helpers
 function hitButton(x, y) {
-    for (var i = 0; i < layout.buttonRects.length; i++) {
-        var rect = layout.buttonRects[i].rect;
+    for (var i = 0; i < layout.buttons.length; i++) {
+        var rect = layout.buttons[i].rect;
         if (x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height) {
-            return layout.buttonRects[i];
+            return layout.buttons[i];
         }
     }
     return null;
 }
 
-function setPlanetVelocityFromPointer(stepIdx, pointerY) {
+function hitPhaseHandle(x, y) {
     var planet = layout.planet;
-    if (!planet) return;
-    var angle = (stepIdx / NUM_STEPS) * Math.PI * 2 - Math.PI / 2;
-    var sx = planet.x + Math.cos(angle) * planet.radius;
-    var sy = planet.y + Math.sin(angle) * planet.radius;
-    var dy = sy - pointerY;
-    var norm = clamp((dy / 70) + 0.5, 0, 1);
-    planetSteps[stepIdx].velocity = clamp(Math.round(40 + norm * 87), 1, 127);
-    planetSteps[stepIdx].active = 1;
+    if (!planet) return -1;
+    for (var i = 0; i < lanes.length; i++) {
+        var radius = handleRadius(i);
+        var angle = angleFromOffset(lanes[i].offset);
+        var sx = planet.x + Math.cos(angle) * radius;
+        var sy = planet.y + Math.sin(angle) * radius;
+        var dist = Math.sqrt(Math.pow(x - sx, 2) + Math.pow(y - sy, 2));
+        if (dist <= 14) return i;
+    }
+    return -1;
 }
 
-function setSatelliteOffsetFromPointer(index, x, y) {
+function hitLaneCell(x, y) {
+    var planet = layout.planet;
+    if (!planet) return null;
+    var dx = x - planet.x;
+    var dy = y - planet.y;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var angle = Math.atan2(dy, dx) + Math.PI / 2;
+    angle = (angle + Math.PI * 2) % (Math.PI * 2);
+    var step = Math.floor(angle / ((Math.PI * 2) / NUM_STEPS));
+    step = clamp(step, 0, NUM_STEPS - 1);
+
+    for (var i = 0; i < lanes.length; i++) {
+        var radius = laneRadius(i);
+        var half = LANE_RING_THICKNESS * 0.6;
+        if (dist >= radius - half && dist <= radius + half) {
+            return { lane: i, step: step };
+        }
+    }
+    return null;
+}
+
+function setLaneVelocityFromPointer(laneIndex, stepIndex, pointerY) {
+    var planet = layout.planet;
+    if (!planet) return;
+    var radius = laneRadius(laneIndex);
+    var angle = (stepIndex / NUM_STEPS) * Math.PI * 2 - Math.PI / 2;
+    var sx = planet.x + Math.cos(angle) * radius;
+    var sy = planet.y + Math.sin(angle) * radius;
+    var dy = sy - pointerY;
+    var norm = clamp((dy / 70) + 0.5, 0, 1);
+    lanes[laneIndex].steps[stepIndex].velocity = clamp(Math.round(40 + norm * 87), 1, 127);
+    lanes[laneIndex].steps[stepIndex].active = 1;
+}
+
+function setLaneOffsetFromPointer(laneIndex, x, y) {
     var planet = layout.planet;
     if (!planet) return;
     var angle = Math.atan2(y - planet.y, x - planet.x);
-    var offset = offsetFromAngle(angle);
-    satellites[index].offset = offset;
+    lanes[laneIndex].offset = offsetFromAngle(angle);
 }
 
 // ---------------------------------------------------------------------
@@ -353,40 +393,40 @@ function handleClick(x, y, but, cmd, shift, capslock, option, ctrl) {
     var btn = hitButton(x, y);
     if (btn) {
         if (btn.id === 'clear') {
-            initPlanet();
-            initSatellites();
+            initLanes();
         } else if (btn.id === 'random') {
-            randomizePhases();
+            randomizeLanes();
         }
         mgraphics.redraw();
         return;
     }
 
-    var satIndex = hitSatelliteHandle(x, y);
-    if (satIndex >= 0) {
+    var handleIndex = hitPhaseHandle(x, y);
+    if (handleIndex >= 0) {
         if (shift) {
-            satellites[satIndex].enabled = satellites[satIndex].enabled ? 0 : 1;
+            lanes[handleIndex].enabled = lanes[handleIndex].enabled ? 0 : 1;
         } else {
-            setSatelliteOffsetFromPointer(satIndex, x, y);
-            pointerState = { type: 'satellite', index: satIndex };
+            setLaneOffsetFromPointer(handleIndex, x, y);
+            pointerState = { type: 'handle', lane: handleIndex };
         }
         mgraphics.redraw();
         return;
     }
 
-    var stepIndex = hitPlanetStep(x, y);
-    if (stepIndex >= 0) {
+    var cell = hitLaneCell(x, y);
+    if (cell) {
+        var lane = lanes[cell.lane];
+        var step = lane.steps[cell.step];
         if (option) {
-            planetSteps[stepIndex].active = 0;
-            planetSteps[stepIndex].velocity = 100;
+            step.active = 0;
+            step.velocity = 100;
             pointerState = null;
         } else if (shift) {
-            setPlanetVelocityFromPointer(stepIndex, y);
-            pointerState = { type: 'planet', mode: 'velocity' };
+            setLaneVelocityFromPointer(cell.lane, cell.step, y);
+            pointerState = { type: 'lane', lane: cell.lane, mode: 'velocity' };
         } else {
-            var wasActive = planetSteps[stepIndex].active ? 1 : 0;
-            planetSteps[stepIndex].active = wasActive ? 0 : 1;
-            pointerState = planetSteps[stepIndex].active ? { type: 'planet', mode: 'paint' } : null;
+            step.active = step.active ? 0 : 1;
+            pointerState = step.active ? { type: 'lane', lane: cell.lane, mode: 'paint' } : null;
         }
         mgraphics.redraw();
         return;
@@ -397,41 +437,39 @@ function handleClick(x, y, but, cmd, shift, capslock, option, ctrl) {
 
 function handleDrag(x, y, but, cmd, shift, capslock, option, ctrl) {
     if (!pointerState) return;
-    if (pointerState.type === 'satellite') {
-        setSatelliteOffsetFromPointer(pointerState.index, x, y);
-    } else if (pointerState.type === 'planet') {
-        var stepIndex = hitPlanetStep(x, y);
-        if (stepIndex >= 0) {
-            if (pointerState.mode === 'velocity') {
-                setPlanetVelocityFromPointer(stepIndex, y);
-            } else {
-                planetSteps[stepIndex].active = 1;
-            }
+    if (pointerState.type === 'handle') {
+        setLaneOffsetFromPointer(pointerState.lane, x, y);
+    } else if (pointerState.type === 'lane') {
+        var cell = hitLaneCell(x, y);
+        if (!cell || cell.lane !== pointerState.lane) return;
+        if (pointerState.mode === 'velocity') {
+            setLaneVelocityFromPointer(cell.lane, cell.step, y);
+        } else if (pointerState.mode === 'paint') {
+            lanes[cell.lane].steps[cell.step].active = 1;
         }
     }
     mgraphics.redraw();
 }
 
 function handleIdle(x, y, but, cmd, shift, capslock, option, ctrl) {
-    hoveredSatellite = hitSatelliteHandle(x, y);
-    hoveredStep = hoveredSatellite >= 0 ? -1 : hitPlanetStep(x, y);
+    hoveredHandle = hitPhaseHandle(x, y);
+    hoveredCell = hoveredHandle >= 0 ? null : hitLaneCell(x, y);
     mgraphics.redraw();
 }
 
 function handleIdleOut() {
-    hoveredSatellite = -1;
-    hoveredStep = -1;
+    hoveredHandle = -1;
+    hoveredCell = null;
     pointerState = null;
     mgraphics.redraw();
 }
 
 function handleDoubleClick(x, y) {
-    var stepIndex = hitPlanetStep(x, y);
-    if (stepIndex >= 0) {
-        planetSteps[stepIndex].active = 0;
-        planetSteps[stepIndex].velocity = 100;
-        mgraphics.redraw();
-    }
+    var cell = hitLaneCell(x, y);
+    if (!cell) return;
+    lanes[cell.lane].steps[cell.step].active = 0;
+    lanes[cell.lane].steps[cell.step].velocity = 100;
+    mgraphics.redraw();
 }
 
 // ---------------------------------------------------------------------
@@ -445,38 +483,40 @@ function msg_int(v) {
 }
 
 function bang() {
-    triggerLayer(-1, currentStep, 1.0, 0);
-
-    for (var i = 0; i < satellites.length; i++) {
-        var sat = satellites[i];
-        if (!sat.enabled) continue;
-        var phaseSteps = sat.offset * NUM_STEPS;
-        var stepPos = (currentStep + phaseSteps) % NUM_STEPS;
-        var stepIdx = Math.floor(stepPos);
-        var fractional = stepPos - stepIdx;
-        triggerLayer(sat.id, stepIdx, sat.velocityScale, fractional);
+    for (var i = 0; i < lanes.length; i++) {
+        triggerLane(i);
     }
-
     currentStep = (currentStep + 1) % NUM_STEPS;
     mgraphics.redraw();
 }
 
-function triggerLayer(layerId, stepIdx, velocityScale, fractional) {
-    var step = planetSteps[stepIdx];
-    if (!step || !step.active) return;
-    var baseDegree = STEP_SCALE[stepIdx % STEP_SCALE.length];
-    var note = clamp(PLANET_ROOT + baseDegree, 0, 127);
-    var velocity = clamp(Math.round(step.velocity * velocityScale), 1, 127);
-    var timing = typeof fractional === 'number' ? stepIdx + fractional : stepIdx;
-    outlet(0, [note, velocity, timing, layerId]);
+function triggerLane(index) {
+    var lane = lanes[index];
+    if (!lane.enabled) return;
+    var phaseSteps = lane.offset * NUM_STEPS;
+    var position = (currentStep + phaseSteps) % NUM_STEPS;
+    var stepIndex = Math.floor(position);
+    var fractional = position - stepIndex;
+    var cell = lane.steps[stepIndex];
+    if (!cell || !cell.active) return;
+    var baseDegree = STEP_SCALE[stepIndex % STEP_SCALE.length];
+    var note = clamp(PLANET_ROOT + lane.noteOffset + baseDegree, 0, 127);
+    var velocity = clamp(cell.velocity, 1, 127);
+    var timing = stepIndex + fractional;
+    outlet(0, [note, velocity, timing, index]);
 }
 
 // ---------------------------------------------------------------------
 // Utilities
-function randomizePhases() {
-    for (var i = 0; i < satellites.length; i++) {
-        satellites[i].offset = Math.random();
-        satellites[i].enabled = 1;
+function randomizeLanes() {
+    for (var i = 0; i < lanes.length; i++) {
+        var lane = lanes[i];
+        lane.offset = Math.random();
+        lane.enabled = 1;
+        for (var step = 0; step < NUM_STEPS; step++) {
+            lane.steps[step].active = Math.random() > 0.6 ? 1 : 0;
+            lane.steps[step].velocity = lane.steps[step].active ? (70 + Math.floor(Math.random() * 50)) : 100;
+        }
     }
 }
 
@@ -484,36 +524,44 @@ function randomizePhases() {
 // Preset IO
 function getvalueof() {
     return {
-        version: 2,
-        planetSteps: planetSteps,
-        satellites: satellites,
+        version: 3,
+        lanes: lanes,
         currentStep: currentStep
     };
 }
 
 function setvalueof(v) {
     if (!v) return;
-    if (v.planetSteps && v.planetSteps.length === NUM_STEPS) {
-        for (var i = 0; i < NUM_STEPS; i++) {
-            var src = v.planetSteps[i];
-            planetSteps[i].active = src && src.active ? 1 : 0;
-            planetSteps[i].velocity = clamp(src && typeof src.velocity === 'number' ? src.velocity : 100, 1, 127);
-        }
-    }
-    if (v.satellites && v.satellites.length) {
-        satellites = [];
-        for (var j = 0; j < v.satellites.length; j++) {
-            var ssrc = v.satellites[j];
-            satellites.push({
-                id: j,
-                name: ssrc.name || ('PHASE ' + String.fromCharCode(65 + j)),
-                offset: wrap01(typeof ssrc.offset === 'number' ? ssrc.offset : 0),
-                enabled: ssrc.enabled ? 1 : 0,
-                velocityScale: typeof ssrc.velocityScale === 'number' ? clamp(ssrc.velocityScale, 0.1, 2) : 1.0
-            });
+    if (v.lanes && v.lanes.length) {
+        lanes = [];
+        for (var i = 0; i < v.lanes.length; i++) {
+            var src = v.lanes[i];
+            var lane = {
+                id: i,
+                name: src.name || (LANE_DEFAULTS[i] ? LANE_DEFAULTS[i].name : 'LANE ' + (i + 1)),
+                color: src.color && src.color.length >= 3 ? [src.color[0], src.color[1], src.color[2], src.color[3] || 1] : [0.5, 0.7, 0.9, 1],
+                offset: wrap01(typeof src.offset === 'number' ? src.offset : (LANE_DEFAULTS[i] ? LANE_DEFAULTS[i].offset : 0)),
+                enabled: src.enabled ? 1 : 0,
+                noteOffset: typeof src.noteOffset === 'number' ? src.noteOffset : (LANE_DEFAULTS[i] ? LANE_DEFAULTS[i].noteOffset : 0),
+                steps: []
+            };
+            if (src.steps && src.steps.length === NUM_STEPS) {
+                for (var step = 0; step < NUM_STEPS; step++) {
+                    var cell = src.steps[step];
+                    lane.steps.push({
+                        active: cell && cell.active ? 1 : 0,
+                        velocity: clamp(cell && typeof cell.velocity === 'number' ? cell.velocity : 100, 1, 127)
+                    });
+                }
+            } else {
+                for (var step2 = 0; step2 < NUM_STEPS; step2++) {
+                    lane.steps.push({ active: 0, velocity: 100 });
+                }
+            }
+            lanes.push(lane);
         }
     } else {
-        initSatellites();
+        initLanes();
     }
     currentStep = typeof v.currentStep === 'number' ? clamp(Math.round(v.currentStep), 0, NUM_STEPS - 1) : currentStep;
     mgraphics.redraw();

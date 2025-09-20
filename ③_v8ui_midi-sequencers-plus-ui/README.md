@@ -6,6 +6,7 @@ Max 8 (jsui) 上で動作する 10 種類の MIDI シーケンサーと UI 実�
 - `sequencers/` – プレゼン用にまとめた 10 個のシーケンサー (`seq01`〜`seq10`)
 - `docs/` – 仕様・設計メモ (`sequencer-specs.md`, `toolkit-design.md`, `reference-survey.md`)
 - `References/` – 初期プロトタイプ（描画・ポインタ・パフォーマンス検証コード）
+- `knobs/` – Aurora/Magma など 10 種類の派手なノブデモ。
 - `AGENT.md` – Max jsui 実装時の注意点と運用ルール
 
 ## Try It In Max

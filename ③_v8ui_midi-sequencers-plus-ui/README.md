@@ -23,7 +23,7 @@ Max 8 (jsui) 上で動作する 10 種類の MIDI シーケンサーと UI 実�
 - `seq06_ratchet_roller` – ラチェット回数とアクセントをセルごとに設定。
 - `seq07_gesture_ribbon` – 描画したジェスチャーをスケールへ量子化。
 - `seq08_starfall_constellation` – 星座キャンバスと多軌道で生成するジェネレーティブ UI。
-- `seq09_orbit_garden` – 3 レーンのリングを編集し、ドットで位相をドラッグしてポリリズムを作るフェーズシーケンサー。
+- `seq09_orbit_garden` – 3 レーンのリングを編集し、ドットで位相をドラッグ＆±ボタンでピッチ調整してポリリズムを作るフェーズシーケンサー。
 - `seq10_tetrogroove` – テトロミノを積んでネオングルーヴを出力。
 
 詳細な操作や出力仕様は `docs/sequencer-specs.md` を参照してください。

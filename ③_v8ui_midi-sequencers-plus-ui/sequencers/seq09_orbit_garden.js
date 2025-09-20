@@ -8,8 +8,8 @@
 autowatch = 1;
 
 post("[seq09_orbit] Orbit Garden Phase Trio ready. Three lanes with draggable phase offsets.\n");
-post("Controls: Click lane rings to toggle, Shift-drag adjusts velocity, Option clears cell. Drag coloured dots to set phase, Shift+Click dot toggles lane. CLEAR resets, RANDOM scatters phases/patterns.\n");
-post("[seq09_orbit] 3 レーンのフェーズリング。クリックでON/OFF、Shiftドラッグでベロシティ、Optionで消去。彩色ドットで位相をドラッグ、Shift+クリックでレーンON/OFF。CLEARで初期化、RANDOMで位相とパターンをランダム化。\n");
+post("Controls: Click lane rings to toggle, Shift-drag adjusts velocity, Option clears cell. Drag coloured dots to set phase, Shift+Click dot toggles lane. Pitch +/- buttons per lane (Shift=±12). CLEAR resets, RANDOM scatters phases/patterns.\n");
+post("[seq09_orbit] 3 レーンのフェーズリング。クリックでON/OFF、Shiftドラッグでベロシティ、Optionで消去。彩色ドットで位相をドラッグ、Shift+クリックでレーンON/OFF。ピッチは各レーンの±ボタンで調整（Shift=±12）。CLEARで初期化、RANDOMで位相とパターンをランダム化。\n");
 
 // ---------------------------------------------------------------------
 // Helpers
@@ -152,6 +152,8 @@ var BUTTON_DEFS = [
     { id: 'random', label: 'RANDOM' }
 ];
 
+var laneControls = [];
+
 var ui = new UIBase(this);
 ui.init({ autofill: 0, relativeCoords: 0 });
 ui.registerPointerHandlers({
@@ -219,6 +221,7 @@ function drawLaneRings() {
     if (!planet) return;
     var stepAngle = (Math.PI * 2) / NUM_STEPS;
 
+    laneControls = [];
     for (var laneIndex = 0; laneIndex < lanes.length; laneIndex++) {
         var lane = lanes[laneIndex];
         var radius = laneRadius(laneIndex);
@@ -234,7 +237,8 @@ function drawLaneRings() {
         for (var step = 0; step < NUM_STEPS; step++) {
             var cell = lane.steps[step];
             if (!cell.active) continue;
-            var angle = (step / NUM_STEPS) * Math.PI * 2 - Math.PI / 2;
+            var displayNorm = wrap01((step / NUM_STEPS) - lane.offset);
+            var angle = displayNorm * Math.PI * 2 - Math.PI / 2;
             var start = angle - stepAngle * 0.42;
             var end = angle + stepAngle * 0.42;
             var alpha = lane.enabled ? (0.55 + (cell.velocity / 127) * 0.4) : 0.15;
@@ -246,7 +250,8 @@ function drawLaneRings() {
 
         // Hover highlight
         if (hoveredCell && hoveredCell.lane === laneIndex) {
-            var hAngle = (hoveredCell.step / NUM_STEPS) * Math.PI * 2 - Math.PI / 2;
+            var hoverNorm = wrap01((hoveredCell.step / NUM_STEPS) - lane.offset);
+            var hAngle = hoverNorm * Math.PI * 2 - Math.PI / 2;
             var hStart = hAngle - stepAngle * 0.48;
             var hEnd = hAngle + stepAngle * 0.48;
             mgraphics.set_line_width(LANE_RING_THICKNESS + 4);
@@ -256,7 +261,19 @@ function drawLaneRings() {
         }
 
         // Lane labels
-        drawLabel(lane.name, planet.x - radius - 70, planet.y - radius + 20 * laneIndex, 11, [lane.color[0], lane.color[1], lane.color[2], lane.enabled ? 0.8 : 0.35]);
+        var labelX = planet.x - radius - 70;
+        var labelY = planet.y - radius + 20 * laneIndex;
+        drawLabel(lane.name, labelX, labelY, 11, [lane.color[0], lane.color[1], lane.color[2], lane.enabled ? 0.8 : 0.35]);
+
+        var minusRect = { x: labelX - 38, y: labelY - 10, width: 18, height: 18 };
+        var plusRect = { x: labelX - 14, y: labelY - 10, width: 18, height: 18 };
+        laneControls[laneIndex] = { minus: minusRect, plus: plusRect };
+
+        drawMiniButton('-', minusRect, lane.color, lane.enabled);
+        drawMiniButton('+', plusRect, lane.color, lane.enabled);
+
+        var pitchLabel = (lane.noteOffset >= 0 ? '+' : '') + lane.noteOffset;
+        drawLabel('Pitch ' + pitchLabel, minusRect.x - 2, minusRect.y + 30, 10, [0.75, 0.82, 0.95, 0.75]);
     }
 
     // Playhead indicator
@@ -303,7 +320,7 @@ function drawLegend() {
     var planet = layout.planet;
     if (!planet) return;
     drawLabel("Root: " + midiToName(PLANET_ROOT) + "  |  Phase offsets per lane", planet.x + planet.radius + 70, planet.y - planet.radius - 40, 11, [0.75, 0.82, 0.95, 0.75]);
-    drawLabel("Click rings: toggle | Shift+Drag: velocity | Option: clear", planet.x + planet.radius + 70, planet.y - planet.radius - 20, 10, [0.6, 0.7, 0.85, 0.7]);
+    drawLabel("Click rings: toggle | Shift+Drag: velocity | Option: clear | Pitch ± buttons shift semitone (Shift=±12)", planet.x + planet.radius + 70, planet.y - planet.radius - 20, 10, [0.6, 0.7, 0.85, 0.7]);
 }
 
 function drawButtons() {
@@ -318,6 +335,18 @@ function drawButtons() {
         mgraphics.stroke();
         drawLabel(btn.label, rect.x + 14, rect.y + 21, 11, [0.92, 0.96, 1, 0.95]);
     }
+}
+
+function drawMiniButton(label, rect, color, enabled) {
+    var tint = color || [0.6, 0.7, 0.9, 1];
+    var alpha = enabled ? (tint[3] !== undefined ? tint[3] : 0.85) : 0.3;
+    mgraphics.set_source_rgba(0.18, 0.2, 0.26, 0.95);
+    mgraphics.rectangle(rect.x, rect.y, rect.width, rect.height);
+    mgraphics.fill();
+    mgraphics.set_source_rgba(tint[0], tint[1], tint[2], alpha);
+    mgraphics.rectangle(rect.x, rect.y, rect.width, rect.height);
+    mgraphics.stroke();
+    drawLabel(label, rect.x + 5, rect.y + rect.height - 5, 10, [0.92, 0.96, 1, enabled ? 0.95 : 0.5]);
 }
 
 // ---------------------------------------------------------------------
@@ -354,13 +383,14 @@ function hitLaneCell(x, y) {
     var dist = Math.sqrt(dx * dx + dy * dy);
     var angle = Math.atan2(dy, dx) + Math.PI / 2;
     angle = (angle + Math.PI * 2) % (Math.PI * 2);
-    var step = Math.floor(angle / ((Math.PI * 2) / NUM_STEPS));
-    step = clamp(step, 0, NUM_STEPS - 1);
+    var norm = angle / (Math.PI * 2);
 
     for (var i = 0; i < lanes.length; i++) {
         var radius = laneRadius(i);
         var half = LANE_RING_THICKNESS * 0.6;
         if (dist >= radius - half && dist <= radius + half) {
+            var sNorm = wrap01(norm + lanes[i].offset);
+            var step = clamp(Math.floor(sNorm * NUM_STEPS), 0, NUM_STEPS - 1);
             return { lane: i, step: step };
         }
     }
@@ -371,7 +401,8 @@ function setLaneVelocityFromPointer(laneIndex, stepIndex, pointerY) {
     var planet = layout.planet;
     if (!planet) return;
     var radius = laneRadius(laneIndex);
-    var angle = (stepIndex / NUM_STEPS) * Math.PI * 2 - Math.PI / 2;
+    var displayNorm = wrap01((stepIndex / NUM_STEPS) - lanes[laneIndex].offset);
+    var angle = displayNorm * Math.PI * 2 - Math.PI / 2;
     var sx = planet.x + Math.cos(angle) * radius;
     var sy = planet.y + Math.sin(angle) * radius;
     var dy = sy - pointerY;
@@ -397,6 +428,14 @@ function handleClick(x, y, but, cmd, shift, capslock, option, ctrl) {
         } else if (btn.id === 'random') {
             randomizeLanes();
         }
+        mgraphics.redraw();
+        return;
+    }
+
+    var pitchCtrl = hitPitchControl(x, y);
+    if (pitchCtrl) {
+        var delta = shift ? 12 : 1;
+        adjustLanePitch(pitchCtrl.lane, pitchCtrl.delta * delta);
         mgraphics.redraw();
         return;
     }
@@ -520,6 +559,12 @@ function randomizeLanes() {
     }
 }
 
+function adjustLanePitch(laneIndex, delta) {
+    var lane = lanes[laneIndex];
+    if (!lane) return;
+    lane.noteOffset = clamp(lane.noteOffset + delta, -24, 24);
+}
+
 // ---------------------------------------------------------------------
 // Preset IO
 function getvalueof() {
@@ -571,3 +616,18 @@ function notifydeleted() {
     if (ui) ui.dispose();
 }
 notifydeleted.local = 1;
+
+function hitPitchControl(x, y) {
+    for (var i = 0; i < laneControls.length; i++) {
+        var ctrl = laneControls[i];
+        if (!ctrl) continue;
+        if (pointInRect(x, y, ctrl.minus)) return { lane: i, delta: -1 };
+        if (pointInRect(x, y, ctrl.plus)) return { lane: i, delta: 1 };
+    }
+    return null;
+}
+
+function pointInRect(x, y, rect) {
+    if (!rect) return false;
+    return x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height;
+}

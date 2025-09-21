@@ -9,7 +9,7 @@
 - `v8-modern-js-test.js`: V8のモダン構文・クラス・Promise等のテスト。
 - `v8ui-pointer-test.js`: ポインタイベントの扱いと描画を試験する簡易UI。ドラッグ処理の参考。
 - `flashy-deca-knobs.js`: 10種類の派手なノブをグリッド表示するアニメーションデモ。色/回転/パーティクル表現をパラメータ化し、インタラクティブな値出力にも対応。
-- `knobs/knob_*.js`: Aurora Veil など10種のv8ui用スタンドアロンノブ。高彩度の静的レイヤーやグローパターンを使い、`[index, value]` の出力形式を踏襲しつつデモやUIキットの差し替えパーツとして利用できる。
+- `knobs/` 配下の `knob_*.js`: Atlas Compass / Radiant Prism / Lattice Flux / Spectrum Tiles / Starforge Orbit / Blossom Cascade / Clockwork Alloy / Holo Vortex / Tidal Relief / Ember Storm の10種類。背景・造形・アニメーションすべて別アプローチで描画しつつ、`[index, value]` 出力と 0–1 レンジの操作を統一。
 
 ## 再利用候補メモ
 - **レンダリングテンプレート**: `mgraphics.init/autofill/relative_coords` の初期化や `paint()` 内の背景→UI→オーバーレイという描画手順が共通。基底クラス化の余地あり。

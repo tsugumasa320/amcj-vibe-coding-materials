@@ -34,11 +34,13 @@ graph TB
 **通信シーケンス例（パッチ解析）:**
 ```mermaid
 sequenceDiagram
+    participant U as ユーザー
     participant C as Claude Desktop
     participant P as Python Server
     participant M as MaxMSP Patch
     
-    C->>P: "このパッチを解析して"
+    U->>C: "このパッチを解析して"
+    C->>P: get_objects_in_patch要求
     Note over P: MCPツール実行
     P->>M: get_objects_in_patch<br/>{request_id: "123"}
     Note over M: パッチ内を走査<br/>p.getobject(i) で全オブジェクト取得
@@ -46,17 +48,20 @@ sequenceDiagram
     Note over P: docs.json参照
     P->>P: get_object_doc("cycle~")<br/>get_object_doc("dac~")
     Note over P: ドキュメント解析<br/>機能・用途を理解
-    P-->>C: "解析結果:<br/>cycle~(440Hz): サイン波オシレーター<br/>dac~: デジタル-アナログ変換器<br/>シンプルなトーン生成パッチです"
+    P-->>C: 解析データ返却
+    C-->>U: "解析結果:<br/>cycle~(440Hz): サイン波オシレーター<br/>dac~: デジタル-アナログ変換器<br/>シンプルなトーン生成パッチです"
 ```
 
 **通信シーケンス例（パッチ生成）:**
 ```mermaid
 sequenceDiagram
+    participant U as ユーザー
     participant C as Claude Desktop
     participant P as Python Server
     participant M as MaxMSP Patch
     
-    C->>P: "FMシンセサイザーを作って"
+    U->>C: "FMシンセサイザーを作って"
+    C->>P: 仕様確認とオブジェクト作成要求
     Note over P: 必要オブジェクトの仕様確認
     P->>P: get_object_doc("cycle~")<br/>get_object_doc("*~")<br/>get_object_doc("dac~")
     Note over P: キャリア周波数440Hz<br/>モジュレーター設計
@@ -78,7 +83,8 @@ sequenceDiagram
     Note over M: 乗算器 → DAC左チャンネル
     P->>M: connect_max_objects<br/>{src:"mult", outlet:0,<br/> dst:"output", inlet:1}
     Note over M: 乗算器 → DAC右チャンネル
-    P-->>C: "FMシンセサイザー完成！<br/>carrier(440Hz) + modulator(110Hz)<br/>を乗算してFM音源を構築しました"
+    P-->>C: 作成完了通知
+    C-->>U: "FMシンセサイザー完成！<br/>carrier(440Hz) + modulator(110Hz)<br/>を乗算してFM音源を構築しました"
 ```
 
 **主な機能:**

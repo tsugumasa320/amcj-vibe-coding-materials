@@ -427,7 +427,7 @@ function handleClick(x, y, but, cmd, shift, capslock, option, ctrl) {
     var btn = hitButton(x, y);
     if (btn) {
         if (btn.id === 'clear') {
-            initLanes();
+            clearLanes();
         } else if (btn.id === 'random') {
             randomizeLanes();
         }
@@ -566,6 +566,17 @@ function adjustLanePitch(laneIndex, delta) {
     var lane = lanes[laneIndex];
     if (!lane) return;
     lane.noteOffset = clamp(lane.noteOffset + delta, -24, 24);
+}
+
+function clearLanes() {
+    for (var i = 0; i < lanes.length; i++) {
+        var lane = lanes[i];
+        lane.enabled = lane.enabled ? 1 : 0;
+        for (var step = 0; step < NUM_STEPS; step++) {
+            lane.steps[step].active = 0;
+            lane.steps[step].velocity = 100;
+        }
+    }
 }
 
 // ---------------------------------------------------------------------

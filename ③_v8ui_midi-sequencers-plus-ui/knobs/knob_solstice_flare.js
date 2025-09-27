@@ -28,7 +28,8 @@ function animate() {
     phase += 0.018;
     coronaPhase += 0.012;
     heatRipple += 0.06;
-    displayValue += (value - displayValue) * 0.18;
+    var lerp = isDragging ? 1 : 0.18;
+    displayValue += (value - displayValue) * lerp;
     mgraphics.redraw();
 }
 
@@ -219,7 +220,9 @@ function bang() {
 
 function msg_float(v) {
     value = Math.min(Math.max(0, v), 1);
-    displayValue += (value - displayValue) * 0.35;
+    if (isDragging) {
+        displayValue = value;
+    }
     notifyclients();
     bang();
 }

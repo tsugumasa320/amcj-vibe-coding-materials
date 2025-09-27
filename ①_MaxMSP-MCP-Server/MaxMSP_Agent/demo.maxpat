@@ -4,7 +4,7 @@
 		"appversion" : 		{
 			"major" : 9,
 			"minor" : 0,
-			"revision" : 7,
+			"revision" : 3,
 			"architecture" : "x64",
 			"modernui" : 1
 		}
@@ -70,7 +70,7 @@
 						"appversion" : 						{
 							"major" : 9,
 							"minor" : 0,
-							"revision" : 7,
+							"revision" : 3,
 							"architecture" : "x64",
 							"modernui" : 1
 						}
@@ -80,17 +80,6 @@
 						"gridsize" : [ 15.0, 15.0 ],
 						"showontab" : 2,
 						"boxes" : [ 							{
-								"box" : 								{
-									"id" : "obj-40",
-									"maxclass" : "live.scope~",
-									"numinlets" : 2,
-									"numoutlets" : 1,
-									"outlettype" : [ "bang" ],
-									"patching_rect" : [ 963.0, 667.0, 184.0, 68.0 ]
-								}
-
-							}
-, 							{
 								"box" : 								{
 									"color" : [ 0.869177997112274, 0.548376858234406, 0.0, 1.0 ],
 									"id" : "obj-8",
@@ -103,7 +92,7 @@
 										"appversion" : 										{
 											"major" : 9,
 											"minor" : 0,
-											"revision" : 7,
+											"revision" : 3,
 											"architecture" : "x64",
 											"modernui" : 1
 										}
@@ -136,7 +125,7 @@
 														"appversion" : 														{
 															"major" : 9,
 															"minor" : 0,
-															"revision" : 7,
+															"revision" : 3,
 															"architecture" : "x64",
 															"modernui" : 1
 														}
@@ -156,7 +145,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -792,10 +781,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-219"
 																	}
 ,
 																	"patching_rect" : [ 783.25, 219.0, 113.5, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p initializer-storage",
 																	"varname" : "maxmcpid-269"
 																}
@@ -853,7 +847,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -1053,10 +1047,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-221"
 																	}
 ,
 																	"patching_rect" : [ 727.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-256"
 																}
@@ -1074,7 +1073,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -1274,10 +1273,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-223"
 																	}
 ,
 																	"patching_rect" : [ 648.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-246"
 																}
@@ -1295,7 +1299,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -1495,10 +1499,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-225"
 																	}
 ,
 																	"patching_rect" : [ 568.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-236"
 																}
@@ -1516,7 +1525,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -1716,10 +1725,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-227"
 																	}
 ,
 																	"patching_rect" : [ 489.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-226"
 																}
@@ -1737,7 +1751,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -1937,10 +1951,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-229"
 																	}
 ,
 																	"patching_rect" : [ 412.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-216"
 																}
@@ -1971,7 +1990,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -2171,10 +2190,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-231"
 																	}
 ,
 																	"patching_rect" : [ 335.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-205"
 																}
@@ -2192,7 +2216,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -2392,10 +2416,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-233"
 																	}
 ,
 																	"patching_rect" : [ 260.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-195"
 																}
@@ -2413,7 +2442,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -2613,10 +2642,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-235"
 																	}
 ,
 																	"patching_rect" : [ 185.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-185"
 																}
@@ -2634,7 +2668,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -2834,10 +2868,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-237"
 																	}
 ,
 																	"patching_rect" : [ 110.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-175"
 																}
@@ -3162,10 +3201,15 @@
 																}
 
 															}
- ]
+ ],
+														"originid" : "pat-217"
 													}
 ,
 													"patching_rect" : [ 330.0, 275.0, 113.0, 22.0 ],
+													"saved_object_attributes" : 													{
+														"globalpatchername" : ""
+													}
+,
 													"text" : "p retain-dictionaries",
 													"varname" : "maxmcpid-172"
 												}
@@ -3261,6 +3305,8 @@
 													"saved_object_attributes" : 													{
 														"autostart" : 0,
 														"defer" : 0,
+														"node_bin_path" : "",
+														"npm_bin_path" : "",
 														"watch" : 0
 													}
 ,
@@ -3451,10 +3497,15 @@
 												}
 
 											}
- ]
+ ],
+										"originid" : "pat-215"
 									}
 ,
 									"patching_rect" : [ 921.0, 266.0, 103.0, 22.0 ],
+									"saved_object_attributes" : 									{
+										"globalpatchername" : ""
+									}
+,
 									"text" : "p MaxMSP-Agent",
 									"varname" : "maxmcpid-159"
 								}
@@ -3497,7 +3548,7 @@
 										"appversion" : 										{
 											"major" : 9,
 											"minor" : 0,
-											"revision" : 7,
+											"revision" : 3,
 											"architecture" : "x64",
 											"modernui" : 1
 										}
@@ -3621,10 +3672,15 @@
 												}
 
 											}
- ]
+ ],
+										"originid" : "pat-239"
 									}
 ,
 									"patching_rect" : [ 921.0, 613.0, 46.0, 22.0 ],
+									"saved_object_attributes" : 									{
+										"globalpatchername" : ""
+									}
+,
 									"text" : "p other",
 									"varname" : "maxmcpid-151"
 								}
@@ -3822,10 +3878,15 @@
 								}
 
 							}
- ]
+ ],
+						"originid" : "pat-213"
 					}
 ,
 					"patching_rect" : [ 147.0, 117.0, 101.0, 22.0 ],
+					"saved_object_attributes" : 					{
+						"globalpatchername" : ""
+					}
+,
 					"text" : "p run-agent",
 					"varname" : "maxmcpid-142"
 				}
@@ -3842,7 +3903,7 @@
 						"appversion" : 						{
 							"major" : 9,
 							"minor" : 0,
-							"revision" : 7,
+							"revision" : 3,
 							"architecture" : "x64",
 							"modernui" : 1
 						}
@@ -3876,7 +3937,7 @@
 										"appversion" : 										{
 											"major" : 9,
 											"minor" : 0,
-											"revision" : 7,
+											"revision" : 3,
 											"architecture" : "x64",
 											"modernui" : 1
 										}
@@ -3909,7 +3970,7 @@
 														"appversion" : 														{
 															"major" : 9,
 															"minor" : 0,
-															"revision" : 7,
+															"revision" : 3,
 															"architecture" : "x64",
 															"modernui" : 1
 														}
@@ -3929,7 +3990,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -4565,10 +4626,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-247"
 																	}
 ,
 																	"patching_rect" : [ 783.25, 219.0, 113.5, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p initializer-storage",
 																	"varname" : "maxmcpid-110"
 																}
@@ -4626,7 +4692,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -4826,10 +4892,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-249"
 																	}
 ,
 																	"patching_rect" : [ 727.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-97"
 																}
@@ -4847,7 +4918,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -5047,10 +5118,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-251"
 																	}
 ,
 																	"patching_rect" : [ 648.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-87"
 																}
@@ -5068,7 +5144,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -5268,10 +5344,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-253"
 																	}
 ,
 																	"patching_rect" : [ 568.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-77"
 																}
@@ -5289,7 +5370,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -5489,10 +5570,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-255"
 																	}
 ,
 																	"patching_rect" : [ 489.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-67"
 																}
@@ -5510,7 +5596,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -5710,10 +5796,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-257"
 																	}
 ,
 																	"patching_rect" : [ 412.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-57"
 																}
@@ -5744,7 +5835,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -5944,10 +6035,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-259"
 																	}
 ,
 																	"patching_rect" : [ 335.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-46"
 																}
@@ -5965,7 +6061,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -6165,10 +6261,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-261"
 																	}
 ,
 																	"patching_rect" : [ 260.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-36"
 																}
@@ -6186,7 +6287,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -6386,10 +6487,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-263"
 																	}
 ,
 																	"patching_rect" : [ 185.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-26"
 																}
@@ -6407,7 +6513,7 @@
 																		"appversion" : 																		{
 																			"major" : 9,
 																			"minor" : 0,
-																			"revision" : 7,
+																			"revision" : 3,
 																			"architecture" : "x64",
 																			"modernui" : 1
 																		}
@@ -6607,10 +6713,15 @@
 																				}
 
 																			}
- ]
+ ],
+																		"originid" : "pat-265"
 																	}
 ,
 																	"patching_rect" : [ 110.5, 359.0, 71.0, 22.0 ],
+																	"saved_object_attributes" : 																	{
+																		"globalpatchername" : ""
+																	}
+,
 																	"text" : "p retain-dict",
 																	"varname" : "maxmcpid-16"
 																}
@@ -6935,10 +7046,15 @@
 																}
 
 															}
- ]
+ ],
+														"originid" : "pat-245"
 													}
 ,
 													"patching_rect" : [ 78.0, 137.0, 113.0, 22.0 ],
+													"saved_object_attributes" : 													{
+														"globalpatchername" : ""
+													}
+,
 													"text" : "p retain-dictionaries",
 													"varname" : "maxmcpid-13"
 												}
@@ -7060,10 +7176,15 @@
 												}
 
 											}
- ]
+ ],
+										"originid" : "pat-243"
 									}
 ,
 									"patching_rect" : [ 191.0, 277.0, 75.0, 22.0 ],
+									"saved_object_attributes" : 									{
+										"globalpatchername" : ""
+									}
+,
 									"text" : "p debug-tool",
 									"varname" : "maxmcpid-7"
 								}
@@ -7147,6 +7268,8 @@
 									"saved_object_attributes" : 									{
 										"autostart" : 0,
 										"defer" : 0,
+										"node_bin_path" : "",
+										"npm_bin_path" : "",
 										"watch" : 0
 									}
 ,
@@ -7191,10 +7314,15 @@
 								}
 
 							}
- ]
+ ],
+						"originid" : "pat-241"
 					}
 ,
 					"patching_rect" : [ 62.0, 104.0, 49.0, 22.0 ],
+					"saved_object_attributes" : 					{
+						"globalpatchername" : ""
+					}
+,
 					"text" : "p install",
 					"varname" : "maxmcpid-0"
 				}
@@ -7216,36 +7344,24 @@
 
 			}
  ],
-		"parameters" : 		{
-			"parameterbanks" : 			{
-				"0" : 				{
-					"index" : 0,
-					"name" : "",
-					"parameters" : [ "-", "-", "-", "-", "-", "-", "-", "-" ]
-				}
-
-			}
-,
-			"inherited_shortname" : 1
-		}
-,
+		"originid" : "pat-211",
 		"dependency_cache" : [ 			{
 				"name" : "max_mcp.js",
-				"bootpath" : "~/Documents/GitHub/amcj-vibe-coding-materials/MaxMSP-MCP-Server/MaxMSP_Agent",
+				"bootpath" : "~/Documents/GitHub/amcj-vibe-coding-materials/①_MaxMSP-MCP-Server/MaxMSP_Agent",
 				"patcherrelativepath" : ".",
 				"type" : "TEXT",
 				"implicit" : 1
 			}
 , 			{
 				"name" : "max_mcp_node.js",
-				"bootpath" : "~/Documents/GitHub/amcj-vibe-coding-materials/MaxMSP-MCP-Server/MaxMSP_Agent",
+				"bootpath" : "~/Documents/GitHub/amcj-vibe-coding-materials/①_MaxMSP-MCP-Server/MaxMSP_Agent",
 				"patcherrelativepath" : ".",
 				"type" : "TEXT",
 				"implicit" : 1
 			}
 , 			{
 				"name" : "max_mcp_v8_add_on.js",
-				"bootpath" : "~/Documents/GitHub/amcj-vibe-coding-materials/MaxMSP-MCP-Server/MaxMSP_Agent",
+				"bootpath" : "~/Documents/GitHub/amcj-vibe-coding-materials/①_MaxMSP-MCP-Server/MaxMSP_Agent",
 				"patcherrelativepath" : ".",
 				"type" : "TEXT",
 				"implicit" : 1

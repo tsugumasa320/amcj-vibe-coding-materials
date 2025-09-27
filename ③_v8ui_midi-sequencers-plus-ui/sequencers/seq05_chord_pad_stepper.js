@@ -17,7 +17,7 @@ var chordPads = [
     { name: 'V', notes: [67, 71, 74], color: [0.6, 1, 0.5, 1] },
     { name: 'vi', notes: [69, 72, 76], color: [0.9, 0.5, 0.8, 1] }
 ];
-var sequence = new Array(steps).fill(0);
+var sequence = new Array(steps).fill(-1);
 var currentPad = 0;
 var currentStep = 0;
 var lastStep = steps - 1;
@@ -53,7 +53,7 @@ function msg_int(v) {
 function bang() {
     lastStep = currentStep;
     var padIndex = sequence[currentStep];
-    var chord = chordPads[padIndex];
+    var chord = (padIndex >= 0 && padIndex < chordPads.length) ? chordPads[padIndex] : null;
     if (chord) {
         chord.notes.forEach(function (note) {
             outlet(0, [note, 100, currentStep, padIndex]);
@@ -123,9 +123,11 @@ function drawGrid(width, height) {
         mgraphics.line_to(x, gridTop + stepHeight);
         mgraphics.stroke();
 
-        var pad = chordPads[sequence[step]];
-        var color = pad ? pad.color : [0.18, 0.18, 0.22, 1];
-        var alpha = pad ? 0.95 : 0.3;
+        var padIndex = sequence[step];
+        var hasPad = padIndex >= 0 && padIndex < chordPads.length;
+        var pad = hasPad ? chordPads[padIndex] : null;
+        var color = hasPad ? pad.color : [0.12, 0.12, 0.16, 1];
+        var alpha = hasPad ? 0.95 : 0.15;
         mgraphics.set_source_rgba(color[0], color[1], color[2], alpha);
         mgraphics.rectangle(x + 2, gridTop + 2, stepWidth - 4, stepHeight - 4);
         mgraphics.fill();
@@ -194,8 +196,8 @@ function checkFooter(x, y) {
 }
 
 function clearSequence() {
-    for (var i = 0; i < steps; i++) sequence[i] = 0;
-    currentPad = 0;
+    for (var i = 0; i < steps; i++) sequence[i] = -1;
+    lastAppliedStep = -1;
     mgraphics.redraw();
 }
 
@@ -232,7 +234,12 @@ function setvalueof(v) {
     if (!v) return;
     if (v.sequence) {
         for (var i = 0; i < steps; i++) {
-            sequence[i] = Math.max(0, Math.min(chordPads.length - 1, v.sequence[i] || 0));
+            var src = v.sequence[i];
+            if (typeof src === 'number' && src >= 0 && src < chordPads.length) {
+                sequence[i] = Math.floor(src);
+            } else {
+                sequence[i] = -1;
+            }
         }
     }
     if (typeof v.currentPad === 'number') {

@@ -21,6 +21,7 @@ var voxels = createVoxels(64);
 var last_x = 0;
 var last_y = 0;
 var isHover = false;
+var isDragging = false;
 var animTask = new Task(step, this);
 animTask.interval = 26;
 animTask.repeat();
@@ -37,7 +38,8 @@ function step() {
     glitchPhase += 0.09 + value * 0.05;
     scanPhase += 0.04;
     jitterSeed += 0.03;
-    displayed += (value - displayed) * 0.2;
+    var lerp = isDragging ? 1 : 0.2;
+    displayed += (value - displayed) * lerp;
     mgraphics.redraw();
 }
 
@@ -220,6 +222,9 @@ function bang() {
 
 function msg_float(v) {
     value = Math.min(Math.max(0, v), 1);
+    if (isDragging) {
+        displayed = value;
+    }
     notifyclients();
     bang();
 }
@@ -243,6 +248,7 @@ function onclick(x, y) {
     last_x = x;
     last_y = y;
     isHover = true;
+    isDragging = true;
 }
 onclick.local = 1;
 
@@ -252,11 +258,13 @@ function ondrag(x, y, but, cmd, shift) {
     msg_float(value - dy * sensitivity);
     last_x = x;
     last_y = y;
+    isDragging = true;
 }
 ondrag.local = 1;
 
 function onidleout() {
     isHover = false;
+    isDragging = false;
 }
 onidleout.local = 1;
 

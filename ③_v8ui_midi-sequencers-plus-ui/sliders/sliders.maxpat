@@ -22,7 +22,8 @@
 					"numinlets" : 1,
 					"numoutlets" : 0,
 					"patching_rect" : [ 977.0, 851.0, 391.0, 42.0 ],
-					"text" : "AMCJ #67\nCreated by Tsugumasa Yutani & OpenAI Codex"
+					"text" : "AMCJ #67\nCreated by Tsugumasa Yutani & OpenAI Codex",
+					"textcolor" : [ 0.850980392156863, 0.850980392156863, 0.850980392156863, 1.0 ]
 				}
 
 			}
@@ -55,7 +56,6 @@
 					"numinlets" : 1,
 					"numoutlets" : 0,
 					"patching_rect" : [ 1052.0, 591.0, 172.0, 20.0 ],
-					"presentation_linecount" : 2,
 					"text" : "⑧ Relic Sand Chronometer "
 				}
 
@@ -66,7 +66,7 @@
 					"maxclass" : "comment",
 					"numinlets" : 1,
 					"numoutlets" : 0,
-					"patching_rect" : [ 719.0, 591.0, 150.0, 20.0 ],
+					"patching_rect" : [ 719.0, 591.0, 153.0, 20.0 ],
 					"text" : "⑦ Quantum Lattice Dilator "
 				}
 
@@ -77,7 +77,7 @@
 					"maxclass" : "comment",
 					"numinlets" : 1,
 					"numoutlets" : 0,
-					"patching_rect" : [ 386.0, 591.0, 150.0, 20.0 ],
+					"patching_rect" : [ 386.0, 591.0, 151.0, 20.0 ],
 					"text" : "⑥ Mythic Totem Ascender "
 				}
 
@@ -352,7 +352,7 @@
 			}
  ],
 		"lines" : [  ],
-		"originid" : "pat-52",
+		"originid" : "pat-56",
 		"dependency_cache" : [ 			{
 				"name" : "slider_aurora_bridge.js",
 				"bootpath" : "~/Documents/GitHub/amcj-vibe-coding-materials/③_v8ui_midi-sequencers-plus-ui/sliders",

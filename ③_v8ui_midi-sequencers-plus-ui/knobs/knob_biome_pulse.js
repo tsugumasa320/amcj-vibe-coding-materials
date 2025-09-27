@@ -19,6 +19,7 @@ var ripple = 0;
 var spores = createSpores(56);
 var last_x = 0;
 var last_y = 0;
+var isDragging = false;
 var animTask = new Task(animate, this);
 animTask.interval = 28;
 animTask.repeat();
@@ -40,7 +41,8 @@ function createSpores(count) {
 function animate() {
     pulse += 0.05;
     ripple += 0.017 + easedValue * 0.01;
-    easedValue += (value - easedValue) * 0.16;
+    var lerp = isDragging ? 1 : 0.16;
+    easedValue += (value - easedValue) * lerp;
     for (var i = 0; i < spores.length; i++) {
         spores[i].drift += spores[i].speed;
         spores[i].radius += Math.sin(pulse * 0.3 + i) * 0.0004;
@@ -200,6 +202,9 @@ function bang() {
 
 function msg_float(v) {
     value = Math.min(Math.max(0, v), 1);
+    if (isDragging) {
+        easedValue = value;
+    }
     notifyclients();
     bang();
 }
@@ -222,6 +227,7 @@ function getvalueof() {
 function onclick(x, y) {
     last_x = x;
     last_y = y;
+    isDragging = true;
 }
 onclick.local = 1;
 
@@ -231,6 +237,7 @@ function ondrag(x, y, but, cmd, shift) {
     msg_float(value - dy * sensitivity);
     last_x = x;
     last_y = y;
+    isDragging = true;
 }
 ondrag.local = 1;
 
@@ -239,7 +246,9 @@ function ondblclick() {
 }
 ondblclick.local = 1;
 
-function onidleout() {}
+function onidleout() {
+    isDragging = false;
+}
 onidleout.local = 1;
 
 function forcesize(w, h) {

@@ -229,7 +229,8 @@ var colorScheme = {
     velocity: [0.8, 0.3, 0.3, 1]
 };
 
-var currentStep = 0;
+var currentStep = 0; // next step to trigger
+var displayStep = 0; // step currently highlighted / most recently triggered
 var hoveredStep = -1;
 var hoveredRow = -1;
 var selectedStep = -1;
@@ -252,6 +253,7 @@ function resizeFlashTimers() {
         flashTimers[i] = 0;
     }
     currentStep = currentStep % sequencer.steps;
+    displayStep = displayStep % sequencer.steps;
 }
 
 ui.registerPointerHandlers({
@@ -305,14 +307,14 @@ function paint() {
     mgraphics.set_font_size(12);
     mgraphics.set_source_rgba(colorScheme.text[0], colorScheme.text[1], colorScheme.text[2], 0.6);
     mgraphics.move_to(width - 120, 40);
-    mgraphics.show_text("STEP: " + (currentStep + 1));
+    mgraphics.show_text("STEP: " + (displayStep + 1));
 
     // Grid background
     mgraphics.set_source_rgba(colorScheme.grid[0], colorScheme.grid[1], colorScheme.grid[2], colorScheme.grid[3]);
     mgraphics.rectangle(gridLeft, gridTop, gridWidth, gridHeight);
     mgraphics.fill();
 
-    var playheadX = gridLeft + currentStep * stepWidth;
+    var playheadX = gridLeft + displayStep * stepWidth;
     for (var i = 3; i > 0; i--) {
         var alpha = 0.1 * (4 - i) / 4;
         mgraphics.set_source_rgba(colorScheme.playhead[0], colorScheme.playhead[1], colorScheme.playhead[2], alpha);
@@ -347,7 +349,7 @@ function paint() {
             var cell = sequencer.data[step][lane];
             var isActive = cell.active;
             var isHovered = (hoveredStep === step && hoveredRow === lane);
-            var isCurrent = (currentStep === step);
+            var isCurrent = (displayStep === step);
 
             if (isHovered) {
                 mgraphics.set_source_rgba(colorScheme.hover[0], colorScheme.hover[1], colorScheme.hover[2], colorScheme.hover[3]);
@@ -593,12 +595,15 @@ function msg_int(v) {
     if (inlet !== 0) return;
     if (v > 0) {
         currentStep = 0;
+        displayStep = 0;
     }
 }
 
 function bang() {
-    triggerStep(currentStep);
-    flashTimers[currentStep] = 1;
+    var stepToPlay = currentStep;
+    triggerStep(stepToPlay);
+    flashTimers[stepToPlay] = 1;
+    displayStep = stepToPlay;
     currentStep = (currentStep + 1) % sequencer.steps;
     mgraphics.redraw();
 }

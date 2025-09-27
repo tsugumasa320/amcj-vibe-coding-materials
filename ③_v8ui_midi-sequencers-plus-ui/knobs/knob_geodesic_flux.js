@@ -19,6 +19,7 @@ var wobble = 0;
 var beamPhase = 0;
 var last_x = 0;
 var last_y = 0;
+var isDragging = false;
 var animTask = new Task(animate, this);
 animTask.interval = 30;
 animTask.repeat();
@@ -27,7 +28,8 @@ function animate() {
     spin += 0.02;
     wobble += 0.015;
     beamPhase += 0.04 + eased * 0.03;
-    eased += (value - eased) * 0.18;
+    var lerp = isDragging ? 1 : 0.18;
+    eased += (value - eased) * lerp;
     mgraphics.redraw();
 }
 
@@ -216,6 +218,9 @@ function bang() {
 
 function msg_float(v) {
     value = Math.min(Math.max(0, v), 1);
+    if (isDragging) {
+        eased = value;
+    }
     notifyclients();
     bang();
 }
@@ -238,6 +243,7 @@ function getvalueof() {
 function onclick(x, y) {
     last_x = x;
     last_y = y;
+    isDragging = true;
 }
 onclick.local = 1;
 
@@ -247,6 +253,7 @@ function ondrag(x, y, but, cmd, shift) {
     msg_float(value - dy * sensitivity);
     last_x = x;
     last_y = y;
+    isDragging = true;
 }
 ondrag.local = 1;
 
@@ -255,7 +262,9 @@ function ondblclick() {
 }
 ondblclick.local = 1;
 
-function onidleout() {}
+function onidleout() {
+    isDragging = false;
+}
 onidleout.local = 1;
 
 function forcesize(w, h) {

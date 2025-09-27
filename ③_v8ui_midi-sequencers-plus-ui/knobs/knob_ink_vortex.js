@@ -20,6 +20,7 @@ var dropletSeed = 0;
 var droplets = createDroplets(44);
 var last_x = 0;
 var last_y = 0;
+var isDragging = false;
 var animTask = new Task(animate, this);
 animTask.interval = 28;
 animTask.repeat();
@@ -41,7 +42,8 @@ function animate() {
     swirl += 0.035 + smooth * 0.02;
     ripple += 0.05;
     dropletSeed += 0.018;
-    smooth += (value - smooth) * 0.14;
+    var lerp = isDragging ? 1 : 0.14;
+    smooth += (value - smooth) * lerp;
     for (var i = 0; i < droplets.length; i++) {
         droplets[i].angle += droplets[i].speed * (0.5 + smooth);
     }
@@ -194,6 +196,9 @@ function bang() {
 
 function msg_float(v) {
     value = Math.min(Math.max(0, v), 1);
+    if (isDragging) {
+        smooth = value;
+    }
     notifyclients();
     bang();
 }
@@ -216,6 +221,7 @@ function getvalueof() {
 function onclick(x, y) {
     last_x = x;
     last_y = y;
+    isDragging = true;
 }
 onclick.local = 1;
 
@@ -225,6 +231,7 @@ function ondrag(x, y, but, cmd, shift) {
     msg_float(value - dy * sensitivity);
     last_x = x;
     last_y = y;
+    isDragging = true;
 }
 ondrag.local = 1;
 
@@ -233,7 +240,9 @@ function ondblclick() {
 }
 ondblclick.local = 1;
 
-function onidleout() {}
+function onidleout() {
+    isDragging = false;
+}
 onidleout.local = 1;
 
 function forcesize(w, h) {

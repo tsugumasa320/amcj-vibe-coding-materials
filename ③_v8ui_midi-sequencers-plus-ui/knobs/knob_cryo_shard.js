@@ -19,6 +19,7 @@ var driftPhase = 0;
 var fractureSeed = 0;
 var last_x = 0;
 var last_y = 0;
+var isDragging = false;
 var shimmerTask = new Task(tick, this);
 shimmerTask.interval = 33;
 shimmerTask.repeat();
@@ -27,7 +28,8 @@ function tick() {
     shimmerPhase += 0.025;
     driftPhase += 0.014;
     fractureSeed += 0.007;
-    easedValue += (value - easedValue) * 0.22;
+    var lerp = isDragging ? 1 : 0.22;
+    easedValue += (value - easedValue) * lerp;
     mgraphics.redraw();
 }
 
@@ -216,6 +218,9 @@ function bang() {
 
 function msg_float(v) {
     value = Math.min(Math.max(0, v), 1);
+    if (isDragging) {
+        easedValue = value;
+    }
     notifyclients();
     bang();
 }
@@ -238,6 +243,7 @@ function getvalueof() {
 function onclick(x, y) {
     last_x = x;
     last_y = y;
+    isDragging = true;
 }
 onclick.local = 1;
 
@@ -247,6 +253,7 @@ function ondrag(x, y, but, cmd, shift) {
     msg_float(value - dy * sensitivity);
     last_x = x;
     last_y = y;
+    isDragging = true;
 }
 ondrag.local = 1;
 
@@ -255,7 +262,9 @@ function ondblclick() {
 }
 ondblclick.local = 1;
 
-function onidleout() {}
+function onidleout() {
+    isDragging = false;
+}
 onidleout.local = 1;
 
 function forcesize(w, h) {

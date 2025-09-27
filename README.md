@@ -38,11 +38,15 @@ sequenceDiagram
     participant P as Python Server
     participant M as MaxMSP Patch
     
-    C->>P: "このパッチを解析"
-    P->>M: get_objects
-    M-->>P: パッチ情報
-    P->>P: docs参照
-    P-->>C: "cycle~: 440Hz サイン波生成<br/>dac~: 音声出力"
+    C->>P: "このパッチを解析して"
+    Note over P: MCPツール実行
+    P->>M: get_objects_in_patch<br/>{request_id: "123"}
+    Note over M: パッチ内を走査<br/>p.getobject(i) で全オブジェクト取得
+    M-->>P: オブジェクトリスト<br/>[{class:"cycle~", varname:"osc1"},<br/> {class:"dac~", varname:"out"}]
+    Note over P: docs.json参照
+    P->>P: get_object_doc("cycle~")<br/>get_object_doc("dac~")
+    Note over P: ドキュメント解析<br/>機能・用途を理解
+    P-->>C: "解析結果:<br/>cycle~(440Hz): サイン波オシレーター<br/>dac~: デジタル-アナログ変換器<br/>シンプルなトーン生成パッチです"
 ```
 
 **通信シーケンス例（パッチ生成）:**
@@ -52,12 +56,29 @@ sequenceDiagram
     participant P as Python Server
     participant M as MaxMSP Patch
     
-    C->>P: "FMシンセ作成"
-    P->>P: docs参照
-    P->>M: cycle~作成
-    P->>M: *~作成
-    P->>M: オブジェクト接続
-    P-->>C: "シンセ完成"
+    C->>P: "FMシンセサイザーを作って"
+    Note over P: 必要オブジェクトの仕様確認
+    P->>P: get_object_doc("cycle~")<br/>get_object_doc("*~")<br/>get_object_doc("dac~")
+    Note over P: キャリア周波数440Hz<br/>モジュレーター設計
+    P->>M: add_max_object<br/>{obj_type:"cycle~", position:[100,100],<br/> args:[440], varname:"carrier"}
+    Note over M: p.newdefault(100,100,"cycle~",[440])<br/>carrier.varname = "carrier"
+    M-->>P: オブジェクト作成完了
+    P->>M: add_max_object<br/>{obj_type:"cycle~", position:[100,200],<br/> args:[110], varname:"modulator"}
+    M-->>P: オブジェクト作成完了
+    P->>M: add_max_object<br/>{obj_type:"*~", position:[200,150],<br/> varname:"mult"}
+    M-->>P: オブジェクト作成完了
+    P->>M: add_max_object<br/>{obj_type:"dac~", position:[300,150],<br/> varname:"output"}
+    M-->>P: オブジェクト作成完了
+    Note over P: 接続フェーズ開始
+    P->>M: connect_max_objects<br/>{src:"modulator", outlet:0,<br/> dst:"mult", inlet:1}
+    Note over M: モジュレーター → 乗算器
+    P->>M: connect_max_objects<br/>{src:"carrier", outlet:0,<br/> dst:"mult", inlet:0}
+    Note over M: キャリア → 乗算器
+    P->>M: connect_max_objects<br/>{src:"mult", outlet:0,<br/> dst:"output", inlet:0}
+    Note over M: 乗算器 → DAC左チャンネル
+    P->>M: connect_max_objects<br/>{src:"mult", outlet:0,<br/> dst:"output", inlet:1}
+    Note over M: 乗算器 → DAC右チャンネル
+    P-->>C: "FMシンセサイザー完成！<br/>carrier(440Hz) + modulator(110Hz)<br/>を乗算してFM音源を構築しました"
 ```
 
 **主な機能:**

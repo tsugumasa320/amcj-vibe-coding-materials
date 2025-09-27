@@ -23,12 +23,12 @@ MaxMSPとClaude（AI）間のリアルタイム通信を実現するMCP（Model 
 **システム構成:**
 ```mermaid
 graph TB
-    C[Claude Desktop<br/>・AI対話・理解<br/>・意図解釈]
-    P[Python Server<br/>・docs.json管理<br/>・MCP機能提供]
-    M[MaxMSP Patch<br/>(Node.js Agent)<br/>・パッチ操作<br/>・オブジェクト管理]
-    
-    C <-->|MCP Protocol<br/>JSON-RPC| P
-    P <-->|Socket.IO| M
+    C["Claude Desktop<br/>・AI対話・理解<br/>・意図解釈"]
+    P["Python Server<br/>・docs.json管理<br/>・MCP機能提供"]
+    M["MaxMSP Patch<br/>(Node.js Agent)<br/>・パッチ操作<br/>・オブジェクト管理"]
+
+    C <-->|"MCP Protocol<br/>JSON-RPC"| P
+    P <-->|"Socket.IO"| M
 ```
 
 **通信シーケンス例（パッチ解析）:**

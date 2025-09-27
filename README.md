@@ -34,7 +34,7 @@ graph TB
 **通信シーケンス例（パッチ解析）:**
 ```mermaid
 sequenceDiagram
-    participant U as ユーザー
+    participant U as User
     participant C as Claude Desktop
     participant P as Python Server
     participant M as MaxMSP Patch
@@ -55,7 +55,7 @@ sequenceDiagram
 **通信シーケンス例（パッチ生成）:**
 ```mermaid
 sequenceDiagram
-    participant U as ユーザー
+    participant U as User
     participant C as Claude Desktop
     participant P as Python Server
     participant M as MaxMSP Patch

@@ -37,7 +37,7 @@ sequenceDiagram
     participant U as User
     participant C as Claude Desktop
     participant P as Python Server
-    participant M as MaxMSP Patch
+    participant M as Max Patch (Node.js)
     
     U->>C: "このパッチを解析して"
     C->>P: get_objects_in_patch要求
@@ -58,7 +58,7 @@ sequenceDiagram
     participant U as User
     participant C as Claude Desktop
     participant P as Python Server
-    participant M as MaxMSP Patch
+    participant M as Max Patch (Node.js)
     
     U->>C: "FMシンセサイザーを作って"
     C->>P: 仕様確認とオブジェクト作成要求

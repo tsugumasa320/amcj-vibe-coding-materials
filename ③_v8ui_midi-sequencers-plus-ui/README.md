@@ -2,16 +2,29 @@
 
 Max 8 (v8ui) 上で動作する 10 種類の MIDI シーケンサーと、多彩なノブ／スライダー UI 実験をまとめたコレクションです。すべてのスクリプトは外部ライブラリに依存しない自立型の JavaScript で、`bang` 駆動や 0–1 の正規化値出力など共通仕様を備えています。
 
-## Directory
-- `sequencers/` – `seq01`〜`seq10` の 10 本のシーケンサー。個別の説明は `sequencers/README.md` を参照。
-- `knobs/` – 視覚演出を重視したカスタムノブ 10 種。詳細は `knobs/README.md`。
-- `sliders/` – 即時に値が読めるスライダー 10 種。概要は `sliders/README.md`。
-- `docs/` – 設計メモ (`sequencer-specs.md`, `toolkit-design.md`, `reference-survey.md`)。
-- `References/` – 描画・ポインタ・パフォーマンス検証の初期プロトタイプ。
-- `AGENT.md` – Max jsui 実装の運用ガイドと開発 Tips。
+## Directory Structure
+
+```
+③_v8ui_midi-sequencers-plus-ui/
+├── sequencers/             # 10種類のMIDIシーケンサー
+├── knobs/                  # 10種類のカスタムノブUI
+├── sliders/                # 10種類のカスタムスライダーUI
+├── docs/                   # 設計ドキュメント
+├── References/             # 初期プロトタイプ・検証コード
+├── AGENT.md                # Max jsui実装ガイド・開発Tips
+└── README.md               # プロジェクト概要（このファイル）
+```
+
+### ディレクトリ説明
+- **`sequencers/`** – `seq01`〜`seq10` の 10 本のシーケンサー。個別の説明は `sequencers/README.md` を参照。
+- **`knobs/`** – 視覚演出を重視したカスタムノブ 10 種。詳細は `knobs/README.md`。
+- **`sliders/`** – 即時に値が読めるスライダー 10 種。概要は `sliders/README.md`。
+- **`docs/`** – 設計メモ (`sequencer-specs.md`, `toolkit-design.md`, `reference-survey.md`)。
+- **`References/`** – 描画・ポインタ・パフォーマンス検証の初期プロトタイプ。
+- **`AGENT.md`** – Max jsui 実装の運用ガイドと開発 Tips。
 
 ## Try It In Max
-1. Max 8 で `jsui` オブジェクトを作成し、`@filename` に目的の `sequencers/seq0x_*.js` や `knobs/knob_*.js`、`sliders/slider_*.js` を指定します。
+1. Max 8 で `v8ui` オブジェクトを作成し、`@filename` に目的の `sequencers/seq0x_*.js` や `knobs/knob_*.js`、`sliders/slider_*.js` を指定します。
 2. シーケンサーは `metro`→`bang` を `jsui` inlet に送って駆動、`msg_int 1` でリセットします。ノブ／スライダーはドラッグ操作で値を変更できます。
 3. シーケンサーの `outlet` からは `[note, velocity, step, layer...]` が出力されます。ノブは `[index, value]`、スライダーは 0–1 の正規化値を出力します。
 4. プリセットを保存する場合は `pattr` 連携を有効にし、各スクリプトの `getvalueof` / `setvalueof`（ノブ／スライダーは `notifyclients()` 連携）を利用してください。

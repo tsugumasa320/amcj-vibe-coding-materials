@@ -10,7 +10,7 @@
 		}
 ,
 		"classnamespace" : "box",
-		"rect" : [ 34.0, 87.0, 1295.0, 876.0 ],
+		"rect" : [ 40.0, 87.0, 1295.0, 779.0 ],
 		"gridsize" : [ 15.0, 15.0 ],
 		"showrootpatcherontab" : 0,
 		"showontab" : 0,
@@ -76,7 +76,7 @@
 						}
 ,
 						"classnamespace" : "box",
-						"rect" : [ 34.0, 113.0, 1295.0, 850.0 ],
+						"rect" : [ 40.0, 113.0, 1295.0, 753.0 ],
 						"gridsize" : [ 15.0, 15.0 ],
 						"showontab" : 2,
 						"boxes" : [ 							{
@@ -782,7 +782,7 @@
 
 																			}
  ],
-																		"originid" : "pat-219"
+																		"originid" : "pat-263"
 																	}
 ,
 																	"patching_rect" : [ 783.25, 219.0, 113.5, 22.0 ],
@@ -1048,7 +1048,7 @@
 
 																			}
  ],
-																		"originid" : "pat-221"
+																		"originid" : "pat-265"
 																	}
 ,
 																	"patching_rect" : [ 727.5, 359.0, 71.0, 22.0 ],
@@ -1274,7 +1274,7 @@
 
 																			}
  ],
-																		"originid" : "pat-223"
+																		"originid" : "pat-267"
 																	}
 ,
 																	"patching_rect" : [ 648.5, 359.0, 71.0, 22.0 ],
@@ -1500,7 +1500,7 @@
 
 																			}
  ],
-																		"originid" : "pat-225"
+																		"originid" : "pat-269"
 																	}
 ,
 																	"patching_rect" : [ 568.5, 359.0, 71.0, 22.0 ],
@@ -1726,7 +1726,7 @@
 
 																			}
  ],
-																		"originid" : "pat-227"
+																		"originid" : "pat-271"
 																	}
 ,
 																	"patching_rect" : [ 489.5, 359.0, 71.0, 22.0 ],
@@ -1952,7 +1952,7 @@
 
 																			}
  ],
-																		"originid" : "pat-229"
+																		"originid" : "pat-273"
 																	}
 ,
 																	"patching_rect" : [ 412.5, 359.0, 71.0, 22.0 ],
@@ -2191,7 +2191,7 @@
 
 																			}
  ],
-																		"originid" : "pat-231"
+																		"originid" : "pat-275"
 																	}
 ,
 																	"patching_rect" : [ 335.5, 359.0, 71.0, 22.0 ],
@@ -2417,7 +2417,7 @@
 
 																			}
  ],
-																		"originid" : "pat-233"
+																		"originid" : "pat-277"
 																	}
 ,
 																	"patching_rect" : [ 260.5, 359.0, 71.0, 22.0 ],
@@ -2643,7 +2643,7 @@
 
 																			}
  ],
-																		"originid" : "pat-235"
+																		"originid" : "pat-279"
 																	}
 ,
 																	"patching_rect" : [ 185.5, 359.0, 71.0, 22.0 ],
@@ -2869,7 +2869,7 @@
 
 																			}
  ],
-																		"originid" : "pat-237"
+																		"originid" : "pat-281"
 																	}
 ,
 																	"patching_rect" : [ 110.5, 359.0, 71.0, 22.0 ],
@@ -3202,7 +3202,7 @@
 
 															}
  ],
-														"originid" : "pat-217"
+														"originid" : "pat-261"
 													}
 ,
 													"patching_rect" : [ 330.0, 275.0, 113.0, 22.0 ],
@@ -3305,8 +3305,6 @@
 													"saved_object_attributes" : 													{
 														"autostart" : 0,
 														"defer" : 0,
-														"node_bin_path" : "",
-														"npm_bin_path" : "",
 														"watch" : 0
 													}
 ,
@@ -3498,10 +3496,10 @@
 
 											}
  ],
-										"originid" : "pat-215"
+										"originid" : "pat-259"
 									}
 ,
-									"patching_rect" : [ 921.0, 266.0, 103.0, 22.0 ],
+									"patching_rect" : [ 42.0, 209.0, 103.0, 22.0 ],
 									"saved_object_attributes" : 									{
 										"globalpatchername" : ""
 									}
@@ -3520,7 +3518,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 2,
 									"outlettype" : [ "", "" ],
-									"patching_rect" : [ 982.0, 302.0, 155.0, 22.0 ],
+									"patching_rect" : [ 103.0, 245.0, 155.0, 22.0 ],
 									"saved_object_attributes" : 									{
 										"parameter_enable" : 0
 									}
@@ -3673,10 +3671,10 @@
 
 											}
  ],
-										"originid" : "pat-239"
+										"originid" : "pat-283"
 									}
 ,
-									"patching_rect" : [ 921.0, 613.0, 46.0, 22.0 ],
+									"patching_rect" : [ 42.0, 556.0, 46.0, 22.0 ],
 									"saved_object_attributes" : 									{
 										"globalpatchername" : ""
 									}
@@ -3697,7 +3695,7 @@
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 1066.0, 96.0, 134.0, 93.0 ],
+									"patching_rect" : [ 187.0, 39.0, 134.0, 93.0 ],
 									"text" : "Change a port when necessary. The port number need to match the port number in the server.py file",
 									"varname" : "maxmcpid-150"
 								}
@@ -3712,7 +3710,7 @@
 									"maxclass" : "comment",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 927.0, 96.0, 124.0, 39.0 ],
+									"patching_rect" : [ 48.0, 39.0, 124.0, 39.0 ],
 									"text" : "Start/stop the server",
 									"varname" : "maxmcpid-149"
 								}
@@ -3724,7 +3722,7 @@
 									"maxclass" : "newobj",
 									"numinlets" : 1,
 									"numoutlets" : 0,
-									"patching_rect" : [ 963.0, 336.0, 159.0, 22.0 ],
+									"patching_rect" : [ 84.0, 279.0, 159.0, 22.0 ],
 									"text" : "print port-number @popup 1",
 									"varname" : "maxmcpid-148"
 								}
@@ -3737,7 +3735,7 @@
 									"numinlets" : 2,
 									"numoutlets" : 1,
 									"outlettype" : [ "" ],
-									"patching_rect" : [ 1064.0, 202.0, 59.0, 22.0 ],
+									"patching_rect" : [ 185.0, 145.0, 59.0, 22.0 ],
 									"text" : "port 5002",
 									"varname" : "maxmcpid-147"
 								}
@@ -3750,7 +3748,7 @@
 									"numinlets" : 2,
 									"numoutlets" : 1,
 									"outlettype" : [ "" ],
-									"patching_rect" : [ 939.0, 178.0, 65.0, 22.0 ],
+									"patching_rect" : [ 60.0, 121.0, 65.0, 22.0 ],
 									"text" : "script stop",
 									"varname" : "maxmcpid-146"
 								}
@@ -3763,7 +3761,7 @@
 									"numinlets" : 2,
 									"numoutlets" : 1,
 									"outlettype" : [ "" ],
-									"patching_rect" : [ 921.0, 144.0, 66.0, 22.0 ],
+									"patching_rect" : [ 42.0, 87.0, 66.0, 22.0 ],
 									"text" : "script start",
 									"varname" : "maxmcpid-145"
 								}
@@ -3777,7 +3775,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 3,
 									"outlettype" : [ "", "", "" ],
-									"patching_rect" : [ 1052.0, 266.0, 85.0, 22.0 ],
+									"patching_rect" : [ 173.0, 209.0, 85.0, 22.0 ],
 									"saved_object_attributes" : 									{
 										"filename" : "max_mcp.js",
 										"parameter_enable" : 0
@@ -3796,7 +3794,7 @@
 									"numinlets" : 1,
 									"numoutlets" : 1,
 									"outlettype" : [ "" ],
-									"patching_rect" : [ 921.0, 372.0, 277.0, 220.0 ],
+									"patching_rect" : [ 42.0, 315.0, 277.0, 220.0 ],
 									"rendermode" : 0,
 									"url" : "file://n4m.monitor.html",
 									"varname" : "maxmcpid-143"
@@ -3821,7 +3819,7 @@
 , 							{
 								"patchline" : 								{
 									"destination" : [ "obj-8", 0 ],
-									"midpoints" : [ 1127.5, 327.460325479507446, 1147.650793552398682, 327.460325479507446, 1147.650793552398682, 252.460325479507446, 930.5, 252.460325479507446 ],
+									"midpoints" : [ 248.5, 270.460325479507446, 268.650793552398682, 270.460325479507446, 268.650793552398682, 195.460325479507446, 51.5, 195.460325479507446 ],
 									"source" : [ "obj-3", 1 ]
 								}
 
@@ -3843,7 +3841,7 @@
 , 							{
 								"patchline" : 								{
 									"destination" : [ "obj-3", 0 ],
-									"midpoints" : [ 1127.5, 294.386106729507446, 991.5, 294.386106729507446 ],
+									"midpoints" : [ 248.5, 237.386106729507446, 112.5, 237.386106729507446 ],
 									"source" : [ "obj-7", 2 ]
 								}
 
@@ -3851,7 +3849,7 @@
 , 							{
 								"patchline" : 								{
 									"destination" : [ "obj-8", 0 ],
-									"midpoints" : [ 1094.5, 296.140012979507446, 1146.803137302398682, 296.140012979507446, 1146.803137302398682, 252.460325479507446, 930.5, 252.460325479507446 ],
+									"midpoints" : [ 215.5, 239.140012979507446, 267.803137302398682, 239.140012979507446, 267.803137302398682, 195.460325479507446, 51.5, 195.460325479507446 ],
 									"source" : [ "obj-7", 1 ]
 								}
 
@@ -3873,13 +3871,13 @@
 , 							{
 								"patchline" : 								{
 									"destination" : [ "obj-7", 0 ],
-									"midpoints" : [ 1014.5, 293.792356729507446, 1040.650793552398682, 293.792356729507446, 1040.650793552398682, 263.460325479507446, 1061.5, 263.460325479507446 ],
+									"midpoints" : [ 135.5, 236.792356729507446, 161.650793552398682, 236.792356729507446, 161.650793552398682, 206.460325479507446, 182.5, 206.460325479507446 ],
 									"source" : [ "obj-8", 2 ]
 								}
 
 							}
  ],
-						"originid" : "pat-213"
+						"originid" : "pat-257"
 					}
 ,
 					"patching_rect" : [ 147.0, 117.0, 101.0, 22.0 ],
@@ -3909,7 +3907,7 @@
 						}
 ,
 						"classnamespace" : "box",
-						"rect" : [ 0.0, 26.0, 1295.0, 850.0 ],
+						"rect" : [ 0.0, 26.0, 1295.0, 753.0 ],
 						"gridsize" : [ 15.0, 15.0 ],
 						"showontab" : 2,
 						"boxes" : [ 							{
@@ -4627,7 +4625,7 @@
 
 																			}
  ],
-																		"originid" : "pat-247"
+																		"originid" : "pat-291"
 																	}
 ,
 																	"patching_rect" : [ 783.25, 219.0, 113.5, 22.0 ],
@@ -4893,7 +4891,7 @@
 
 																			}
  ],
-																		"originid" : "pat-249"
+																		"originid" : "pat-293"
 																	}
 ,
 																	"patching_rect" : [ 727.5, 359.0, 71.0, 22.0 ],
@@ -5119,7 +5117,7 @@
 
 																			}
  ],
-																		"originid" : "pat-251"
+																		"originid" : "pat-295"
 																	}
 ,
 																	"patching_rect" : [ 648.5, 359.0, 71.0, 22.0 ],
@@ -5345,7 +5343,7 @@
 
 																			}
  ],
-																		"originid" : "pat-253"
+																		"originid" : "pat-297"
 																	}
 ,
 																	"patching_rect" : [ 568.5, 359.0, 71.0, 22.0 ],
@@ -5571,7 +5569,7 @@
 
 																			}
  ],
-																		"originid" : "pat-255"
+																		"originid" : "pat-299"
 																	}
 ,
 																	"patching_rect" : [ 489.5, 359.0, 71.0, 22.0 ],
@@ -5797,7 +5795,7 @@
 
 																			}
  ],
-																		"originid" : "pat-257"
+																		"originid" : "pat-301"
 																	}
 ,
 																	"patching_rect" : [ 412.5, 359.0, 71.0, 22.0 ],
@@ -6036,7 +6034,7 @@
 
 																			}
  ],
-																		"originid" : "pat-259"
+																		"originid" : "pat-303"
 																	}
 ,
 																	"patching_rect" : [ 335.5, 359.0, 71.0, 22.0 ],
@@ -6262,7 +6260,7 @@
 
 																			}
  ],
-																		"originid" : "pat-261"
+																		"originid" : "pat-305"
 																	}
 ,
 																	"patching_rect" : [ 260.5, 359.0, 71.0, 22.0 ],
@@ -6488,7 +6486,7 @@
 
 																			}
  ],
-																		"originid" : "pat-263"
+																		"originid" : "pat-307"
 																	}
 ,
 																	"patching_rect" : [ 185.5, 359.0, 71.0, 22.0 ],
@@ -6714,7 +6712,7 @@
 
 																			}
  ],
-																		"originid" : "pat-265"
+																		"originid" : "pat-309"
 																	}
 ,
 																	"patching_rect" : [ 110.5, 359.0, 71.0, 22.0 ],
@@ -7047,7 +7045,7 @@
 
 															}
  ],
-														"originid" : "pat-245"
+														"originid" : "pat-289"
 													}
 ,
 													"patching_rect" : [ 78.0, 137.0, 113.0, 22.0 ],
@@ -7177,7 +7175,7 @@
 
 											}
  ],
-										"originid" : "pat-243"
+										"originid" : "pat-287"
 									}
 ,
 									"patching_rect" : [ 191.0, 277.0, 75.0, 22.0 ],
@@ -7268,8 +7266,6 @@
 									"saved_object_attributes" : 									{
 										"autostart" : 0,
 										"defer" : 0,
-										"node_bin_path" : "",
-										"npm_bin_path" : "",
 										"watch" : 0
 									}
 ,
@@ -7315,7 +7311,7 @@
 
 							}
  ],
-						"originid" : "pat-241"
+						"originid" : "pat-285"
 					}
 ,
 					"patching_rect" : [ 62.0, 104.0, 49.0, 22.0 ],
@@ -7344,7 +7340,7 @@
 
 			}
  ],
-		"originid" : "pat-211",
+		"originid" : "pat-255",
 		"dependency_cache" : [ 			{
 				"name" : "max_mcp.js",
 				"bootpath" : "~/Documents/GitHub/amcj-vibe-coding-materials/①_MaxMSP-MCP-Server/MaxMSP_Agent",

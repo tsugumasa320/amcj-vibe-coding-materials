@@ -10,9 +10,9 @@ AMCJ #067「Max × Vibe Coding - AIで広がるMax制作」での配布資料と
 
 ```
 amcj-vibe-coding-materials/
-├── ①_MaxMSP-MCP-Server/        # MCP（Model Context Protocol）サーバー
-├── ②_v8ui_sequencer/           # 基本v8ui MIDIシーケンサー
-└── ③_v8ui_midi-sequencers-plus-ui/  # 統合シーケンサー＋UIコレクション
+├── 1_MaxMSP-MCP-Server/        # MCP（Model Context Protocol）サーバー
+├── 2_v8ui_sequencer/           # 基本v8ui MIDIシーケンサー
+└── 3_v8ui_midi-sequencers-plus-ui/  # 統合シーケンサー＋UIコレクション
 ```
 
 ### ①_MaxMSP-MCP-Server
@@ -123,6 +123,13 @@ sequenceDiagram
 
 ## セットアップ・使用方法
 
+### MCP Server事前セットアップ
+1. Python 3.8+ と npm が使える環境を用意し、`cd 1_MaxMSP-MCP-Server` へ移動
+2. 任意の仮想環境を作成（例：`uv venv` または `python -m venv .venv`）して有効化
+3. `uv pip install -r requirements.txt`（uvを使わない場合は `pip install -r requirements.txt`）でPython依存を導入
+4. 使用するMCPクライアントに合わせて `python install.py --client claude` などを実行し、クライアント側にサーバー設定を登録
+5. `MaxMSP_Agent` ディレクトリで `npm install`（Maxパッチ内の `script npm install` でも可）を一度実行してSocket.IO依存をインストール
+
 ### 基本的な使い方
 1. Max 8で`v8ui`オブジェクトを作成
 2. `@filename`に目的のJSファイルを指定
@@ -130,9 +137,10 @@ sequenceDiagram
 4. `msg_int 1`でリセット
 
 ### MCP Server使用
-1. `①_MaxMSP-MCP-Server/MaxMSP_Agent/demo.maxpat`でNode.jsサーバー起動
-2. MaxパッチでSocket.IO接続
-3. AIエージェントからパッチ制御可能
+1. `1_MaxMSP-MCP-Server/MaxMSP_Agent/demo.maxpat` を開き、1枚目のタブで `script npm version` → `script npm install` → `script start` の順にクリックしてNodeエージェントを起動
+2. Python側でMCPクライアント経由の接続を確認（例：Claude Desktop を起動し対象サーバーを選択）
+3. MaxパッチでSocket.IO接続が確立すると、AIエージェントからパッチ制御が可能
+4. 詳細なワークフローやトラブルシュートは `1_MaxMSP-MCP-Server/README.md` を参照
 
 ## 開発コンセプト
 
